@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo của tôi | Ruby Mobile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/duyplus/fontawesome-pro/css/all.min.css">
+
+  <link rel="stylesheet" href="css/common.css">
+
+  <link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-bar-left d-flex align-items-center gap-2">
+        <span>Công nghệ bạn cần. Giá tốt bạn muốn.</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center">
+        <a href="index.html#about">Về Ruby Mobile</a>
+        <span class="top-bar-divider">|</span>
+        <a href="index.html#stores">Hệ thống cửa hàng</a>
+        <span class="top-bar-divider">|</span>
+        <a href="cart-orders.html">Tra cứu đơn hàng</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-header">
+    <div class="container">
+      <div class="row align-items-center g-2 g-md-3">
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="index.html" class="d-inline-block">
+            <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="brand-logo-img">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-5 order-3 order-md-2">
+          <div class="search-form-wrapper">
+            <form action="product-detail.html" method="GET" class="position-relative">
+              <input type="text" class="form-control header-search-input" placeholder="Bạn đang tìm điện thoại, phụ kiện nào?" autocomplete="off">
+              <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+                <i class="fa-regular fa-magnifying-glass" style="color: rgb(128, 14, 19);"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-5 order-2 order-md-3 d-flex justify-content-end align-items-center gap-1 gap-lg-3">
+          <a href="index.html#stores" class="header-action-item d-none d-lg-flex">
+            <span class="header-action-icon">
+              <i class="fa-light fa-location-dot" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Cửa hàng</span>
+          </a>
+
+          <a href="notifications.html" class="header-action-item d-none d-sm-flex position-relative" aria-current="page">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-bell" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Thông báo</span>
+            <span class="header-badge js-header-unread-badge">3</span>
+          </a>
+
+          <a href="auth.html" class="header-action-item">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-user" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span class="d-none d-sm-inline">Đăng nhập</span>
+          </a>
+
+          <a href="cart-orders.html" class="cart-pill-btn">
+            <span class="position-relative d-flex align-items-center">
+              <i class="fa-regular fa-cart-shopping me-1" style="color: rgb(128, 14, 19);"></i>
+              <span id="cartBadgeCount" class="badge rounded-pill bg-danger ms-1">0</span>
+            </span>
+            <span class="d-none d-md-inline">Giỏ hàng</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-navbar" aria-label="Menu danh mục chính">
+    <div class="container">
+      <div class="d-flex align-items-center">
+        <button type="button" class="navbar-category-btn me-3" data-bs-toggle="collapse" data-bs-target="#categorySidebarCollapse" aria-expanded="false" aria-controls="categorySidebarCollapse">
+          <i class="fa-regular fa-bars text-white me-2 fs-6"></i>
+          <span>Danh mục sản phẩm</span>
+        </button>
+
+        <ul class="main-navbar-nav d-none d-md-flex flex-grow-1 justify-content-around">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartphones">Điện thoại</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#accessories">Phụ kiện</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartwatch">Đồng hồ thông minh</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#trade-in">Thu cũ đổi mới</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#flash-deal">Khuyến mãi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#tech-corner">Tin công nghệ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="collapse category-dropdown-drawer" id="categorySidebarCollapse">
+    <div class="container py-3">
+      <div class="row g-2">
+        <div class="col-6 col-md-3">
+          <a href="index.html#smartphones" class="category-quick-link"><i class="fa-regular fa-mobile"></i><span>Điện thoại</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#accessories" class="category-quick-link"><i class="fa-regular fa-headphones"></i><span>Tai nghe, âm thanh</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#accessories" class="category-quick-link"><i class="fa-regular fa-bolt"></i><span>Sạc &amp; pin dự phòng</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#accessories" class="category-quick-link"><i class="fa-regular fa-shield"></i><span>Ốp lưng, cường lực</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#smartwatch" class="category-quick-link"><i class="fa-regular fa-watch"></i><span>Đồng hồ thông minh</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#smartphones" class="category-quick-link"><i class="fa-regular fa-tablet"></i><span>Máy tính bảng</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#trade-in" class="category-quick-link"><i class="fa-regular fa-arrows-rotate"></i><span>Thu cũ đổi mới</span></a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="index.html#flash-deal" class="category-quick-link"><i class="fa-regular fa-tags"></i><span>Ưu đãi hôm nay</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="py-4">
+    <div class="container">
+
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb notif-breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item"><a href="account.html">Tài khoản của tôi</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Thông báo của tôi</li>
+        </ol>
+      </nav>
+
+      <section class="mb-4">
+        <div class="page-eyebrow mb-1">TÀI KHOẢN THÀNH VIÊN / THÔNG BÁO</div>
+        <h1 class="page-main-title mb-1">Thông báo của tôi</h1>
+        <p class="page-main-subtitle mb-0">
+          Theo dõi đơn hàng, cập nhật ưu đãi và những thông tin mới nhất từ Ruby Mobile.
+        </p>
+      </section>
+
+      <div class="row g-4 align-items-start">
+
+        <aside class="col-12 col-lg-3" aria-label="Menu tài khoản thành viên">
+          
+          <button class="btn mobile-account-toggle w-100 d-flex d-lg-none justify-content-between align-items-center mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#accountSidebarMenu" aria-expanded="true" aria-controls="accountSidebarMenu">
+            <span><i class="fa-regular fa-bell me-2 text-danger"></i>Thông báo của tôi</span>
+            <i class="fa-regular fa-chevron-down small"></i>
+          </button>
+
+          <div class="collapse show d-lg-block" id="accountSidebarMenu">
+            <div class="d-flex flex-column gap-3">
+
+              <div class="account-card p-3">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="profile-avatar-box">
+                    <i class="fa-regular fa-user"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="profile-name text-truncate">Nguyễn Văn Sâm</div>
+                    <div class="profile-phone">0912 345 678</div>
+                    <a href="account.html" class="profile-link">Xem hồ sơ &rarr;</a>
+                  </div>
+                </div>
+
+                <div class="profile-stats-grid d-flex text-center mb-3">
+                  <div class="profile-stat-cell flex-fill">
+                    <div class="profile-stat-num">12</div>
+                    <div class="profile-stat-label">Tổng đơn hàng</div>
+                  </div>
+                  <div class="profile-stat-cell flex-fill">
+                    <div class="profile-stat-num">12.000.000đ</div>
+                    <div class="profile-stat-label">Tổng tích lũy</div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="tier-badge-text">
+                    <i class="fa-regular fa-crown me-1"></i>SILVER
+                  </span>
+                  <span class="tier-progress-text">60% đến Gold</span>
+                </div>
+                <div class="progress tier-progress mb-2" role="progressbar" aria-label="Tiến độ nâng hạng Gold" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: 60%;"></div>
+                </div>
+                <div class="tier-hint-text">Còn 800 điểm để nâng hạng Gold</div>
+              </div>
+
+              <nav class="account-card" aria-label="Điều hướng tài khoản">
+                <ul class="sidebar-menu-list">
+                  <li class="sidebar-menu-item">
+                    <a href="account.html" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-grid-2"></i></span>
+                        <span>Tổng quan</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="cart-orders.html" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-bag-shopping"></i></span>
+                        <span>Lịch sử đặt hàng</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="account.html#wishlist" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-heart"></i></span>
+                        <span>Sản phẩm yêu thích</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="notifications.html" class="sidebar-menu-link active" aria-current="page">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-bell"></i></span>
+                        <span>Thông báo của tôi</span>
+                      </span>
+                      <span class="sidebar-menu-badge js-sidebar-unread-badge">3</span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="account.html#vouchers" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-ticket"></i></span>
+                        <span>Mã giảm giá</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="account.html#tier" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-award"></i></span>
+                        <span>Hạng thành viên</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="account.html#addresses" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-location-dot"></i></span>
+                        <span>Địa chỉ của tôi</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="account.html#password" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-lock"></i></span>
+                        <span>Đổi mật khẩu</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="auth.html" class="sidebar-menu-link">
+                      <span class="d-flex align-items-center gap-2">
+                        <span class="menu-icon"><i class="fa-regular fa-arrow-right-from-bracket"></i></span>
+                        <span>Đăng xuất</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+              <div class="account-card p-3">
+                <div class="d-flex align-items-start gap-2">
+                  <span class="mt-1" style="color: var(--dark-wine);">
+                    <i class="fa-regular fa-headphones fs-6"></i>
+                  </span>
+                  <div>
+                    <div class="support-box-title mb-1">Cần hỗ trợ?</div>
+                    <div class="support-box-text">
+                      Hotline: <strong>1800 6868</strong><br>
+                      8:00 - 22:00 mỗi ngày
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </aside>
+
+        <section class="col-12 col-lg-9" aria-label="Quản lý thông báo">
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-4">
+              <div class="summary-stat-card d-flex align-items-center gap-3" data-quick-filter="all" role="button" tabindex="0">
+                <div class="summary-stat-icon">
+                  <i class="fa-regular fa-bell"></i>
+                </div>
+                <div>
+                  <div class="summary-stat-number js-stat-total">06</div>
+                  <div class="summary-stat-label">Tổng thông báo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <div class="summary-stat-card d-flex align-items-center gap-3" data-quick-filter="unread" role="button" tabindex="0">
+                <div class="summary-stat-icon">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                  <div class="summary-stat-number js-stat-unread">03</div>
+                  <div class="summary-stat-label">Chưa đọc</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <div class="summary-stat-card d-flex align-items-center gap-3" data-quick-filter="promo" role="button" tabindex="0">
+                <div class="summary-stat-icon">
+                  <i class="fa-regular fa-ticket"></i>
+                </div>
+                <div>
+                  <div class="summary-stat-number js-stat-promo">02</div>
+                  <div class="summary-stat-label">Ưu đãi sắp tới</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notif-panel-card mb-3">
+
+            <div class="notif-panel-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+              <div>
+                <h2 class="notif-panel-title mb-1">Danh sách thông báo</h2>
+                <p class="notif-panel-subtitle mb-0" id="unreadSubtitleText">Bạn có 3 thông báo chưa đọc.</p>
+              </div>
+              <button type="button" id="markAllReadBtn" class="btn btn-mark-all-read d-inline-flex align-items-center gap-2 align-self-start align-self-sm-center">
+                <i class="fa-regular fa-check-double"></i>
+                <span>Đánh dấu tất cả đã đọc</span>
+              </button>
+            </div>
+
+            <div class="notif-tabs-wrapper d-flex align-items-center" role="tablist" aria-label="Lọc theo loại thông báo">
+              <button type="button" class="notif-tab-btn active" data-filter="all" role="tab" aria-selected="true">
+                <span>Tất cả</span>
+                <span class="tab-pill js-count-all">6</span>
+              </button>
+              <button type="button" class="notif-tab-btn" data-filter="unread" role="tab" aria-selected="false">
+                <span>Chưa đọc</span>
+                <span class="tab-pill js-count-unread">3</span>
+              </button>
+              <button type="button" class="notif-tab-btn" data-filter="order" role="tab" aria-selected="false">
+                <span>Đơn hàng</span>
+                <span class="tab-pill js-count-order">2</span>
+              </button>
+              <button type="button" class="notif-tab-btn" data-filter="promo" role="tab" aria-selected="false">
+                <span>Khuyến mãi</span>
+                <span class="tab-pill js-count-promo">2</span>
+              </button>
+              <button type="button" class="notif-tab-btn" data-filter="system" role="tab" aria-selected="false">
+                <span>Hệ thống</span>
+                <span class="tab-pill js-count-system">2</span>
+              </button>
+            </div>
+
+            <div class="notif-search-row">
+              <div class="notif-search-box">
+                <i class="fa-regular fa-magnifying-glass"></i>
+                <input type="search" id="notificationSearchInput" class="form-control notif-search-input" placeholder="Tìm trong thông báo..." aria-label="Tìm trong thông báo">
+              </div>
+            </div>
+
+            <div id="notificationList">
+
+              <article class="notif-item is-unread" data-category="order" data-unread="true">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="notif-item-icon">
+                    <i class="fa-regular fa-box-open"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="notif-cat-badge cat-order">Đơn hàng</span>
+                        <span class="notif-unread-label">&bull; Chưa đọc</span>
+                      </div>
+                      <span class="notif-time">5 phút trước</span>
+                    </div>
+                    <h3 class="notif-item-title">Đơn hàng #RB240519 đã được giao thành công</h3>
+                    <p class="notif-item-desc">
+                      Đơn hàng iPhone 15 128GB đã được giao đến bạn. Cảm ơn bạn đã tin tưởng Ruby Mobile!
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <a href="cart-orders.html" class="notif-detail-link">
+                        <span>Xem chi tiết đơn hàng</span>
+                        <i class="fa-regular fa-chevron-right" style="font-size: 0.7rem;"></i>
+                      </a>
+                      <button type="button" class="btn-mark-one-read">Đánh dấu đã đọc</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notif-item is-unread" data-category="promo" data-unread="true">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="notif-item-icon">
+                    <i class="fa-regular fa-ticket"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="notif-cat-badge cat-promo">Khuyến mãi</span>
+                        <span class="notif-unread-label">&bull; Chưa đọc</span>
+                      </div>
+                      <span class="notif-time">1 giờ trước</span>
+                    </div>
+                    <h3 class="notif-item-title">Bạn nhận được mã giảm giá 200.000đ</h3>
+                    <p class="notif-item-desc">
+                      Ưu đãi dành riêng cho thành viên Silver khi mua phụ kiện từ đơn hàng từ 500.000đ.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <a href="account.html#vouchers" class="notif-detail-link">
+                        <span>Xem mã ưu đãi</span>
+                        <i class="fa-regular fa-chevron-right" style="font-size: 0.7rem;"></i>
+                      </a>
+                      <button type="button" class="btn-mark-one-read">Đánh dấu đã đọc</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notif-item is-unread" data-category="order" data-unread="true">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="notif-item-icon">
+                    <i class="fa-regular fa-truck"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="notif-cat-badge cat-order">Đơn hàng</span>
+                        <span class="notif-unread-label">&bull; Chưa đọc</span>
+                      </div>
+                      <span class="notif-time">2 giờ trước</span>
+                    </div>
+                    <h3 class="notif-item-title">Đơn hàng #RB240521 đang được vận chuyển</h3>
+                    <p class="notif-item-desc">
+                      Đơn vị vận chuyển đã nhận kiện hàng. Bạn hãy chú ý điện thoại để nhận hàng nhé.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <a href="cart-orders.html" class="notif-detail-link">
+                        <span>Theo dõi đơn hàng</span>
+                        <i class="fa-regular fa-chevron-right" style="font-size: 0.7rem;"></i>
+                      </a>
+                      <button type="button" class="btn-mark-one-read">Đánh dấu đã đọc</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notif-item" data-category="system" data-unread="false">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="notif-item-icon">
+                    <i class="fa-regular fa-crown"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="notif-cat-badge cat-system">Hệ thống</span>
+                        <span class="notif-unread-label">&bull; Chưa đọc</span>
+                      </div>
+                      <span class="notif-time">Hôm qua, 18:30</span>
+                    </div>
+                    <h3 class="notif-item-title">Chào mừng bạn trở thành thành viên Silver</h3>
+                    <p class="notif-item-desc">
+                      Bạn đã nâng cấp lên hạng Silver với nhiều đặc quyền ưu đãi từ Ruby Mobile.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <a href="account.html#tier" class="notif-detail-link">
+                        <span>Xem quyền lợi thành viên</span>
+                        <i class="fa-regular fa-chevron-right" style="font-size: 0.7rem;"></i>
+                      </a>
+                      <button type="button" class="btn-mark-one-read">Đánh dấu đã đọc</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notif-item" data-category="promo" data-unread="false">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="notif-item-icon">
+                    <i class="fa-regular fa-gift"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="notif-cat-badge cat-promo">Khuyến mãi</span>
+                        <span class="notif-unread-label">&bull; Chưa đọc</span>
+                      </div>
+                      <span class="notif-time">Hôm qua, 09:00</span>
+                    </div>
+                    <h3 class="notif-item-title">Ưu đãi phụ kiện: Giảm đến 30%</h3>
+                    <p class="notif-item-desc">
+                      Tai nghe, sạc dự phòng và ốp lưng đang có giá tốt nhất dành riêng cho thành viên.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <a href="index.html#accessories" class="notif-detail-link">
+                        <span>Xem chương trình</span>
+                        <i class="fa-regular fa-chevron-right" style="font-size: 0.7rem;"></i>
+                      </a>
+                      <button type="button" class="btn-mark-one-read">Đánh dấu đã đọc</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notif-item" data-category="system" data-unread="false">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="notif-item-icon">
+                    <i class="fa-regular fa-shield-check"></i>
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="notif-cat-badge cat-system">Hệ thống</span>
+                        <span class="notif-unread-label">&bull; Chưa đọc</span>
+                      </div>
+                      <span class="notif-time">3 ngày trước</span>
+                    </div>
+                    <h3 class="notif-item-title">Thông tin tài khoản đã được cập nhật</h3>
+                    <p class="notif-item-desc">
+                      Thông tin cá nhân của bạn đã được cập nhật thành công. Ruby Mobile luôn bảo vệ dữ liệu của bạn.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                      <a href="account.html" class="notif-detail-link">
+                        <span>Xem thông tin</span>
+                        <i class="fa-regular fa-chevron-right" style="font-size: 0.7rem;"></i>
+                      </a>
+                      <button type="button" class="btn-mark-one-read">Đánh dấu đã đọc</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+
+            <div id="emptyNotificationState" class="notif-empty-state d-none">
+              <div class="notif-empty-icon">
+                <i class="fa-regular fa-bell-slash"></i>
+              </div>
+              <h3 class="h6 fw-bold mb-1">Không tìm thấy thông báo phù hợp</h3>
+              <p class="small text-muted mb-3">Bạn đã xem hết mục này hoặc thử tìm kiếm bằng từ khóa khác.</p>
+              <button type="button" id="resetFilterBtn" class="btn btn-sm btn-mark-all-read">Xem tất cả thông báo</button>
+            </div>
+
+            <div class="notif-panel-footer d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-1">
+              <span>Hiển thị <strong id="visibleNotifCount">6</strong> / <strong id="totalNotifCount">6</strong> thông báo</span>
+              <span><i class="fa-regular fa-clock me-1"></i>Đã đồng bộ cách đây vài giây</span>
+            </div>
+
+          </div>
+
+          <div class="notif-callout-box d-flex align-items-start gap-2">
+            <span class="mt-1" style="color: var(--dark-wine);">
+              <i class="fa-regular fa-bell"></i>
+            </span>
+            <div>
+              <div class="notif-callout-title">Luôn cập nhật cùng Ruby Mobile</div>
+              <p class="notif-callout-text">
+                Thông báo mới về đơn hàng và ưu đãi sẽ xuất hiện tại đây. Đây là bản khung giao diện với dữ liệu minh họa trực quan kết nối tài khoản thành viên.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <section class="newsletter-bar">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h3 class="newsletter-title"><i class="fa-regular fa-envelope me-2"></i>Không bỏ lỡ deal công nghệ bạn yêu</h3>
+          <p class="newsletter-subtitle">Đăng ký nhận bản tin khuyến mãi hàng tuần và nhận ngay voucher giảm 100.000đ.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex flex-column flex-md-row">
+            <input type="email" class="form-control newsletter-form-control" placeholder="Nhập địa chỉ email của bạn..." required>
+            <button type="submit" class="newsletter-btn">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer" id="about">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="footer-logo">
+          <p class="footer-slogan">
+            Cùng người bạn bắt trọn mọi khoảnh khắc. Hệ thống bán lẻ thiết bị di động và phụ kiện công nghệ chính hãng hàng đầu.
+          </p>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Trường Đại học Nghệ An (NAU), TP. Vinh, Tỉnh Nghệ An</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>Tổng đài miễn phí: <strong>1900 8989</strong> (8:00 - 21:30)</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email hỗ trợ: cskh@rubymobile.vn</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-heading">Về Ruby Mobile</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#intro">Giới thiệu công ty</a></li>
+            <li><a href="index.html#stores">Hệ thống cửa hàng</a></li>
+            <li><a href="index.html#careers">Tuyển dụng mới nhất</a></li>
+            <li><a href="index.html#news">Tin tức công nghệ</a></li>
+            <li><a href="index.html#contact">Liên hệ hợp tác</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-heading">Chính sách bán hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#policy-warranty">Chính sách bảo hành 1 đổi 1</a></li>
+            <li><a href="index.html#policy-return">Chính sách đổi trả 30 ngày</a></li>
+            <li><a href="index.html#policy-shipping">Chính sách vận chuyển toàn quốc</a></li>
+            <li><a href="index.html#policy-installment">Chính sách trả góp 0% lãi suất</a></li>
+            <li><a href="index.html#policy-privacy">Chính sách bảo mật thông tin</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Hỗ trợ khách hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart-orders.html">Hướng dẫn mua hàng online</a></li>
+            <li><a href="cart-orders.html">Tra cứu đơn hàng trực tuyến</a></li>
+            <li><a href="auth.html">Quyền lợi thành viên R-Member</a></li>
+            <li><a href="notifications.html">Trung tâm thông báo ưu đãi</a></li>
+            <li><a href="auth.html">Đăng nhập / Đăng ký tài khoản</a></li>
+          </ul>
+
+          <div class="mt-3 pt-2">
+            <div class="small text-white-50 mb-2">Kết nối với chúng tôi:</div>
+            <div class="d-flex gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-1">
+          &copy; 2026 Ruby Mobile. Đồ án học phần: Thiết kế Web - Lớp CNTT K12 - Trường Đại học Nghệ An.
+        </p>
+        <p class="mb-0 text-white-50 small">
+          Thành viên thực hiện: Nhóm 10 | GV hướng dẫn: ThS. Nguyễn Thị Ngọc Thành
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small" id="actionToastMessage">Đã cập nhật thông báo.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  
+  <script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none">
+  <!-- Ruby emblem -->
+  <g transform="translate(4, 6)">
+    <polygon points="10,4 28,4 35,14 19,34 3,14" fill="#800e13"/>
+    <polygon points="10,4 28,4 23,14 15,14" fill="#ad2831"/>
+    <polygon points="3,14 15,14 19,34" fill="#640d14"/>
+    <polygon points="35,14 23,14 19,34" fill="#38040e"/>
+    <polygon points="15,14 23,14 19,34" fill="#ad2831" opacity="0.85"/>
+    <polygon points="10,4 15,14 3,14" fill="#d94854" opacity="0.9"/>
+    <polygon points="28,4 35,14 23,14" fill="#800e13"/>
+    <path d="M12 8 L17 8 L15 12 Z" fill="#ffffff" opacity="0.45"/>
+  </g>
+  <!-- Brand text -->
+  <text x="46" y="23" font-family="'Be Vietnam Pro', Arial, sans-serif" font-weight="800" font-size="18" fill="#640d14" letter-spacing="-0.4">Ruby</text>
+  <text x="46" y="39" font-family="'Be Vietnam Pro', Arial, sans-serif" font-weight="700" font-size="13" fill="#ad2831" letter-spacing="0.3">Mobile</text>
+</svg>

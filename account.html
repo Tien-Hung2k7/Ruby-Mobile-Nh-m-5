@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản của tôi - Ruby Mobile | Điện thoại & Phụ kiện công nghệ chính hãng</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/duyplus/fontawesome-pro/css/all.min.css">
+
+  <link rel="stylesheet" href="css/common.css">
+
+  <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-bar-left d-flex align-items-center gap-2">
+        <span>Công nghệ bạn cần. Giá tốt bạn muốn.</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center">
+        <a href="index.html#about">Về Ruby Mobile</a>
+        <span class="top-bar-divider">|</span>
+        <a href="index.html#stores">Hệ thống cửa hàng</a>
+        <span class="top-bar-divider">|</span>
+        <a href="cart-orders.html">Tra cứu đơn hàng</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-header">
+    <div class="container">
+      <div class="row align-items-center g-2 g-md-3">
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="index.html" class="d-inline-block">
+            <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="brand-logo-img">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-5 order-3 order-md-2">
+          <div class="search-form-wrapper">
+            <form action="product-detail.html" method="GET" class="position-relative">
+              <input type="text" class="form-control header-search-input" placeholder="Bạn đang tìm điện thoại, phụ kiện nào?" autocomplete="off">
+              <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+                <i class="fa-regular fa-magnifying-glass" style="color: rgb(128, 14, 19);"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-5 order-2 order-md-3 d-flex justify-content-end align-items-center gap-1 gap-lg-3">
+          
+          <a href="index.html#stores" class="header-action-item d-none d-lg-flex">
+            <span class="header-action-icon">
+              <i class="fa-light fa-location-dot" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Cửa hàng</span>
+          </a>
+
+          <a href="notifications.html" class="header-action-item d-none d-sm-flex position-relative">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-bell" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Thông báo</span>
+            <span class="header-badge">3</span>
+          </a>
+
+          <a href="auth.html" class="header-action-item">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-user" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span class="d-none d-sm-inline">Đăng nhập</span>
+          </a>
+
+          <a href="cart-orders.html" class="cart-pill-btn">
+            <span class="position-relative d-flex align-items-center">
+              <i class="fa-regular fa-cart-shopping me-1" style="color: rgb(128, 14, 19);"></i>
+              <span id="cartBadgeCount" class="badge rounded-pill bg-danger ms-1">0</span>
+            </span>
+            <span class="d-none d-md-inline">Giỏ hàng</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="d-flex align-items-center">
+        
+        <div class="navbar-category-btn me-3" role="button" data-bs-toggle="collapse" data-bs-target="#categorySidebarCollapse" aria-expanded="false">
+          <i class="fa-regular fa-bars text-white me-2 fs-6"></i>
+          <span>Danh mục sản phẩm</span>
+        </div>
+
+        <ul class="main-navbar-nav d-none d-md-flex flex-grow-1 justify-content-around">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartphones">Điện thoại</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#accessories">Phụ kiện</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartwatch">Đồng hồ thông minh</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#trade-in">Thu cũ đổi mới</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#flash-deal">Khuyến mãi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#tech-corner">Tin công nghệ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4">
+    <div class="container">
+
+      <nav aria-label="breadcrumb" class="custom-breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span class="separator">&gt;</span>
+        <span class="current">Tài khoản của tôi</span>
+      </nav>
+
+      <div class="page-greeting-wrapper d-flex align-items-baseline flex-wrap mt-2">
+        <h1 class="page-greeting-title">Xin chào, Sâm</h1>
+        <span class="page-greeting-sub">Quản lý tài khoản và tận hưởng những đặc quyền dành riêng cho bạn.</span>
+      </div>
+
+      <div class="row g-4">
+
+        <aside class="col-12 col-lg-3">
+          
+          <div class="ruby-card user-brief-card">
+            
+            <div class="d-flex align-items-center gap-3">
+              <img src="images/avatar-sam.jpg" alt="Nguyễn Văn Sâm" class="user-avatar-img" onerror="this.src='images/anh-dai-dien-nguyen-van-sam.png';">
+              <div class="flex-grow-1 overflow-hidden">
+                <div class="user-profile-name text-truncate">Nguyễn Văn Sâm</div>
+                <div class="user-profile-phone">0912 345 678</div>
+                <a href="#personal-info-section" class="user-profile-link">Xem hồ sơ &rarr;</a>
+              </div>
+            </div>
+
+            <div class="user-stats-row">
+              <div class="row text-center g-0">
+                <div class="col-5 border-end pe-2 text-start">
+                  <div class="stat-number-big">12</div>
+                  <div class="stat-label-small">Tổng đơn hàng</div>
+                </div>
+                <div class="col-7 ps-2 text-end">
+                  <div class="stat-currency-big">12.000.000đ</div>
+                  <div class="stat-label-small">Tổng tích lũy</div>
+                </div>
+              </div>
+
+              <div class="tier-progress-box">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="tier-badge-label">SILVER</span>
+                  <span class="tier-progress-hint">60% đến Gold</span>
+                </div>
+                <div class="tier-progress-bar">
+                  <div class="tier-progress-fill" style="width: 60%;"></div>
+                </div>
+                <div class="tier-upgrade-tip text-end">Còn 800 điểm để nâng hạng Gold</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ruby-card sidebar-menu-card">
+            <nav class="d-flex flex-column">
+              <a href="#" class="sidebar-menu-item active">
+                <img src="images/grid.png" alt="Tổng quan" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-table-cells-large sidebar-menu-icon';">
+                <span>Tổng quan</span>
+                <i class="fa-solid fa-chevron-right sidebar-chevron"></i>
+              </a>
+
+              <a href="#" class="sidebar-menu-item">
+                <img src="images/bag.png" alt="Lịch sử đặt hàng" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-clock-rotate-left sidebar-menu-icon';">
+                <span>Lịch sử đặt hàng</span>
+              </a>
+
+              <a href="#" class="sidebar-menu-item">
+                <img src="images/heart.png" alt="Sản phẩm yêu thích" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-heart sidebar-menu-icon';">
+                <span>Sản phẩm yêu thích</span>
+              </a>
+
+              <a href="#" class="sidebar-menu-item">
+                <img src="images/bell.png" alt="Thông báo của tôi" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-bell sidebar-menu-icon';">
+                <span>Thông báo của tôi</span>
+                <span class="sidebar-badge-count">3</span>
+              </a>
+
+              <a href="#" class="sidebar-menu-item">
+                <img src="images/ticket.png" alt="Mã giảm giá" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-ticket sidebar-menu-icon';">
+                <span>Mã giảm giá</span>
+              </a>
+
+              <a href="#" class="sidebar-menu-item">
+                <i class="fa-solid fa-crown sidebar-menu-icon" style="font-size: 16px; color: #5A5053;"></i>
+                <span>Hạng thành viên</span>
+              </a>
+
+              <a href="#" class="sidebar-menu-item">
+                <img src="images/pin.png" alt="Địa chỉ của tôi" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-location-dot sidebar-menu-icon';">
+                <span>Địa chỉ của tôi</span>
+              </a>
+
+              <a href="#security-section" class="sidebar-menu-item">
+                <img src="images/lock.png" alt="Đổi mật khẩu" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-lock sidebar-menu-icon';">
+                <span>Đổi mật khẩu</span>
+              </a>
+
+              <a href="#" class="sidebar-menu-item sidebar-logout-item">
+                <img src="images/out.png" alt="Đăng xuất" class="sidebar-menu-icon" onerror="this.src='';this.className='fa-solid fa-arrow-right-from-bracket sidebar-menu-icon';">
+                <span>Đăng xuất</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="ruby-card support-box-card">
+            <div class="d-flex align-items-center">
+              <div class="support-icon-wrap">
+                <img src="images/help.png" alt="Help" style="width: 16px; height: 16px;" onerror="this.src='';this.className='fa-solid fa-circle-question';">
+              </div>
+              <div>
+                <div class="support-title">Cần hỗ trợ?</div>
+                <div class="support-hotline">Hotline: 1800 6868</div>
+                <div class="support-time">Miễn phí · 8:00 – 22:00 mỗi ngày</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="col-12 col-lg-9">
+
+          <div class="row g-4">
+            
+            <div class="col-12 col-md-5">
+              <div class="loyalty-reward-card">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="loyalty-brand-text">Ruby Mobile reward</span>
+                  <span class="loyalty-member-tag">MEMBER</span>
+                </div>
+
+                <div class="loyalty-tier-silver">
+                  <i class="fa-solid fa-crown"></i>
+                  <span>SILVER</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="loyalty-holder-name">NGUYỄN VĂN SÂM</span>
+                  <span class="loyalty-card-number">&bull;&bull;&bull;&bull; 3667</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-7">
+              <div class="ruby-card privileges-card">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="section-head-title">Đặc quyền của bạn</h2>
+                    <a href="#" class="view-privilege-link">Xem quyền lợi &rarr;</a>
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="privilege-points-val">1.200 / 2.000 điểm</span>
+                    <span class="privilege-next-tier">Hạng tiếp theo: Gold</span>
+                  </div>
+
+                  <div class="privilege-progress-bar">
+                    <div class="privilege-progress-fill"></div>
+                  </div>
+
+                  <div class="privilege-sub-tip">
+                    Tích thêm 800 điểm để mở khóa đặc quyền Gold.
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                  <div class="privilege-badge-item">
+                    <img src="images/bieu-tuong-uu-dai-1.png" alt="Ưu đãi đến 5%" class="privilege-badge-icon" onerror="this.src='';this.className='fa-solid fa-percent text-danger';">
+                    <span>Ưu đãi đến 5%</span>
+                  </div>
+                  <div class="privilege-badge-item">
+                    <img src="images/bieu-tuong-uu-dai-2.png" alt="Quà sinh nhật" class="privilege-badge-icon" onerror="this.src='';this.className='fa-solid fa-gift text-danger';">
+                    <span>Quà sinh nhật</span>
+                  </div>
+                  <div class="privilege-badge-item">
+                    <img src="images/bieu-tuong-uu-dai-3.png" alt="Ưu tiên giao hàng" class="privilege-badge-icon" onerror="this.src='';this.className='fa-solid fa-truck-fast text-danger';">
+                    <span>Ưu tiên giao hàng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ruby-card personal-info-card" id="personal-info-section">
+            <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-2">
+              <div>
+                <h2 class="section-head-title">Thông tin cá nhân</h2>
+                <p class="section-sub-desc">Cập nhật thông tin để nhận hỗ trợ và ưu đãi phù hợp nhất.</p>
+              </div>
+              <span class="verified-badge">
+                <i class="fa-solid fa-check"></i> Đã xác thực
+              </span>
+            </div>
+
+            <form id="profileForm" novalidate>
+              <div class="row g-3">
+                
+                <div class="col-12 col-md-6">
+                  <label class="ruby-form-label" for="fullName">Họ và tên <span class="text-danger fw-bold">*</span></label>
+                  <input type="text" class="form-control ruby-form-control" id="fullName" value="Nguyễn Văn Sâm" placeholder="Nhập họ và tên">
+                  <div id="fullNameError" class="text-danger small mt-1 fw-medium d-none">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i> Thông tin chưa đầy đủ! Vui lòng nhập họ và tên.
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="ruby-form-label" for="phoneNumber">Số điện thoại <span class="text-danger fw-bold">*</span></label>
+                  <input type="tel" class="form-control ruby-form-control" id="phoneNumber" value="0773312502" placeholder="Nhập số điện thoại">
+                  <div id="phoneNumberError" class="text-danger small mt-1 fw-medium d-none">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i> Thông tin chưa đầy đủ! Vui lòng nhập số điện thoại.
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="ruby-form-label" for="userAddress">Địa chỉ <span class="text-danger fw-bold">*</span></label>
+                  <input type="text" class="form-control ruby-form-control" id="userAddress" value="Khối Phúc Chi, phường Vinh Phú, tỉnh Nghệ An" placeholder="Nhập địa chỉ nhận hàng">
+                  <div id="userAddressError" class="text-danger small mt-1 fw-medium d-none">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i> Thông tin chưa đầy đủ! Vui lòng nhập địa chỉ.
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="ruby-form-label" for="birthDate">Ngày sinh</label>
+                  <div class="date-input-group">
+                    <input type="text" class="form-control ruby-form-control pe-5" id="birthDate" value="20/07/2007">
+                    <img src="images/Lịch.png" alt="Lịch" class="date-calendar-icon" onerror="this.src='';this.className='fa-regular fa-calendar date-calendar-icon';">
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="ruby-form-label" for="userEmail">Email</label>
+                  <input type="email" class="form-control ruby-form-control" id="userEmail" value="cohuyenminh1234@gmail.com">
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="ruby-form-label">Giới tính</label>
+                  <div class="gender-radio-group">
+                    <label class="custom-radio-label">
+                      <input type="radio" name="gender" value="male" checked>
+                      <span>Nam</span>
+                    </label>
+                    <label class="custom-radio-label">
+                      <input type="radio" name="gender" value="female">
+                      <span>Nữ</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="profileAlertError" class="alert alert-danger d-none mt-3 mb-0" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                <strong>Thông tin chưa đầy đủ!</strong> Vui lòng điền đầy đủ các mục ưu tiên cao có dấu sao (<span class="fw-bold text-danger">*</span>).
+              </div>
+
+              <div class="d-flex align-items-center gap-3 mt-4 pt-2 flex-wrap">
+                <button type="submit" class="btn btn-ruby-primary" id="btnSaveProfile">
+                  Lưu thay đổi
+                </button>
+                <span class="security-save-note">
+                  <i class="fa-solid fa-shield-halved text-secondary"></i>
+                  Thông tin của bạn luôn được bảo mật.
+                </span>
+              </div>
+            </form>
+          </div>
+
+          <div class="row g-4 mt-2" id="security-section">
+            
+            <div class="col-12 col-md-6">
+              <div class="ruby-card account-sub-card">
+                <h2 class="section-head-title">Bảo mật tài khoản</h2>
+                <p class="section-sub-desc mb-3">Đổi mật khẩu định kỳ để bảo vệ tài khoản.</p>
+
+                <form id="passwordForm">
+                  <div class="mb-3">
+                    <label class="ruby-form-label" for="oldPassword">Mật khẩu cũ</label>
+                    <div class="password-input-wrapper">
+                      <input type="password" class="form-control ruby-form-control pe-5" id="oldPassword" value="password123456">
+                      <button type="button" class="toggle-password-btn" data-target="oldPassword" aria-label="Hiện mật khẩu">
+                        <i class="fa-regular fa-eye-slash"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="ruby-form-label" for="newPassword">Mật khẩu mới</label>
+                    <div class="password-input-wrapper">
+                      <input type="password" class="form-control ruby-form-control pe-5" id="newPassword" placeholder="Nhập mật khẩu mới">
+                      <button type="button" class="toggle-password-btn" data-target="newPassword" aria-label="Hiện mật khẩu">
+                        <i class="fa-regular fa-eye-slash"></i>
+                      </button>
+                    </div>
+                    
+                    <div id="newPasswordFormatError" class="text-danger small mt-1 fw-medium d-none">
+                      <i class="fa-solid fa-circle-exclamation me-1"></i> Phải nhập mật khẩu có cả chữ và số!
+                    </div>
+                    
+                    <div id="newPasswordDuplicateError" class="text-danger small mt-1 fw-medium d-none">
+                      <i class="fa-solid fa-triangle-exclamation me-1"></i> Mật khẩu mới trùng với mật khẩu cũ!
+                    </div>
+                  </div>
+
+                  <div class="password-policy-hint mb-3">
+                    Tối thiểu 8 ký tự, gồm chữ hoa, chữ thường và số.
+                  </div>
+
+                  <button type="button" class="btn btn-ruby-outline" id="btnUpdatePassword">
+                    Cập nhật mật khẩu
+                  </button>
+
+                  <div id="passwordAlert" class="alert mt-3 d-none" role="alert"></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="ruby-card account-sub-card">
+                <h2 class="section-head-title">Liên kết tài khoản</h2>
+                <p class="section-sub-desc mb-3">Đăng nhập nhanh và thuận tiện hơn.</p>
+
+                <div class="social-connect-list">
+                  
+                  <div class="social-connect-item">
+                    <img src="images/bieu-trung-google.png" alt="Google" class="social-icon-img" onerror="this.src='';this.className='fa-brands fa-google fs-4 text-danger me-3';">
+                    <div class="flex-grow-1">
+                      <div class="social-name">Google</div>
+                      <div class="social-desc">sam.nguyen@gmail.com</div>
+                    </div>
+                    <span class="social-status-connected">
+                      <i class="fa-solid fa-check"></i> Đã liên kết
+                    </span>
+                  </div>
+
+                  <div class="social-connect-item">
+                    <img src="images/bieu-trung-facebook.png" alt="Facebook" class="social-icon-img" onerror="this.src='';this.className='fa-brands fa-facebook fs-4 text-primary me-3';">
+                    <div class="flex-grow-1">
+                      <div class="social-name">Facebook</div>
+                      <div class="social-desc">Chưa liên kết</div>
+                    </div>
+                    <button type="button" class="btn btn-link-action" data-platform="Facebook">Liên kết</button>
+                  </div>
+
+                  <div class="social-connect-item">
+                    <img src="images/bieu-trung-zalo.png" alt="Zalo" class="social-icon-img" onerror="this.src='';this.className='fa-solid fa-comment-dots fs-4 text-info me-3';">
+                    <div class="flex-grow-1">
+                      <div class="social-name">Zalo</div>
+                      <div class="social-desc">Chưa liên kết</div>
+                    </div>
+                    <button type="button" class="btn btn-link-action" data-platform="Zalo">Liên kết</button>
+                  </div>
+
+                  <div class="social-connect-item">
+                    <img src="images/bieu-trung-apple.png" alt="Apple" class="social-icon-img" onerror="this.src='';this.className='fa-brands fa-apple fs-4 text-dark me-3';">
+                    <div class="flex-grow-1">
+                      <div class="social-name">Apple</div>
+                      <div class="social-desc">Chưa liên kết</div>
+                    </div>
+                    <button type="button" class="btn btn-link-action" data-platform="Apple">Liên kết</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-commitment-bar">
+            <i class="fa-solid fa-lock text-secondary"></i>
+            <span>RubyMobile cam kết bảo vệ thông tin cá nhân của bạn.</span>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <section class="newsletter-bar">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h3 class="newsletter-title"><i class="fa-regular fa-envelope me-2"></i>Không bỏ lỡ deal công nghệ bạn yêu</h3>
+          <p class="newsletter-subtitle">Đăng ký nhận bản tin khuyến mãi hàng tuần và nhận ngay voucher giảm 100.000đ.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký nhận tin từ Ruby Mobile!');">
+            <input type="email" class="form-control newsletter-form-control" placeholder="Nhập địa chỉ email của bạn..." required>
+            <button type="submit" class="newsletter-btn">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer" id="about">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="footer-logo">
+          <p class="footer-slogan">
+            Cùng người bạn bắt trọn mọi khoảnh khắc. Hệ thống bán lẻ thiết bị di động và phụ kiện công nghệ chính hãng hàng đầu.
+          </p>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Trường Đại học Nghệ An (NAU), TP. Vinh, Tỉnh Nghệ An</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>Tổng đài miễn phí: <strong>1900 8989</strong> (8:00 - 21:30)</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email hỗ trợ: cskh@rubymobile.vn</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-heading">Về Ruby Mobile</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#intro">Giới thiệu công ty</a></li>
+            <li><a href="index.html#stores">Hệ thống cửa hàng</a></li>
+            <li><a href="index.html#careers">Tuyển dụng mới nhất</a></li>
+            <li><a href="index.html#news">Tin tức công nghệ</a></li>
+            <li><a href="index.html#contact">Liên hệ hợp tác</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-heading">Chính sách bán hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#policy-warranty">Chính sách bảo hành 1 đổi 1</a></li>
+            <li><a href="index.html#policy-return">Chính sách đổi trả 30 ngày</a></li>
+            <li><a href="index.html#policy-shipping">Chính sách vận chuyển toàn quốc</a></li>
+            <li><a href="index.html#policy-installment">Chính sách trả góp 0% lãi suất</a></li>
+            <li><a href="index.html#policy-privacy">Chính sách bảo mật thông tin</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Hỗ trợ khách hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart-orders.html">Hướng dẫn mua hàng online</a></li>
+            <li><a href="cart-orders.html">Tra cứu đơn hàng trực tuyến</a></li>
+            <li><a href="auth.html">Quyền lợi thành viên R-Member</a></li>
+            <li><a href="notifications.html">Trung tâm thông báo ưu đãi</a></li>
+            <li><a href="auth.html">Đăng nhập / Đăng ký tài khoản</a></li>
+          </ul>
+          
+          <div class="mt-3 pt-2">
+            <div class="small text-white-50 mb-2">Kết nối với chúng tôi:</div>
+            <div class="d-flex gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-1">
+          © 2026 Ruby Mobile. Đồ án học phần: Thiết kế Web - Lớp CNTT K12 - Trường Đại học Nghệ An.
+        </p>
+        <p class="mb-0 text-white-50 small">
+          Thành viên thực hiện: Nhóm 10 | GV hướng dẫn: ThS. Nguyễn Thị Ngọc Thành
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="fa-solid fa-circle-check me-2"></i>
+          Đã lưu thông tin tài khoản thành công!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/account.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruby Mobile - Đăng nhập &amp; Đăng ký tài khoản</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/duyplus/fontawesome-pro/css/all.min.css">
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page-body">
+
+  <header class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-bar-left d-flex align-items-center gap-2">
+        <span>Công nghệ bạn cần. Giá tốt bạn muốn.</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center">
+        <a href="index.html#about">Về Ruby Mobile</a>
+        <span class="top-bar-divider">|</span>
+        <a href="index.html#stores">Hệ thống cửa hàng</a>
+        <span class="top-bar-divider">|</span>
+        <a href="cart-orders.html">Tra cứu đơn hàng</a>
+      </div>
+    </div>
+  </header>
+  <div class="main-header">
+    <div class="container">
+      <div class="row align-items-center g-2 g-md-3">
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="index.html" class="d-inline-block">
+            <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="brand-logo-img">
+          </a>
+        </div>
+        <div class="col-12 col-md-5 col-lg-5 order-3 order-md-2">
+          <div class="search-form-wrapper">
+            <form action="product-detail.html" method="GET" class="position-relative">
+              <input type="text" class="form-control header-search-input" placeholder="Bạn đang tìm điện thoại, phụ kiện nào?" autocomplete="off">
+              <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+                <i class="fa-regular fa-magnifying-glass" style="color: rgb(128, 14, 19);"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-5 order-2 order-md-3 d-flex justify-content-end align-items-center gap-1 gap-lg-3">
+          <a href="index.html#stores" class="header-action-item d-none d-lg-flex">
+            <span class="header-action-icon">
+              <i class="fa-light fa-location-dot" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Cửa hàng</span>
+          </a>
+
+          <a href="notifications.html" class="header-action-item d-none d-sm-flex position-relative">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-bell" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Thông báo</span>
+            <span class="header-badge">3</span>
+          </a>
+
+          <a href="auth.html" class="header-action-item">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-user" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span class="d-none d-sm-inline">Đăng nhập</span>
+          </a>
+
+          <a href="cart-orders.html" class="cart-pill-btn">
+            <span class="position-relative d-flex align-items-center">
+              <i class="fa-regular fa-cart-shopping me-1" style="color: rgb(128, 14, 19);"></i>
+              <span id="cartBadgeCount" class="badge rounded-pill bg-danger ms-1">0</span>
+            </span>
+            <span class="d-none d-md-inline">Giỏ hàng</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="d-flex align-items-center">
+        
+        <div class="navbar-category-btn me-3" role="button" data-bs-toggle="collapse" data-bs-target="#categorySidebarCollapse" aria-expanded="false">
+          <i class="fa-regular fa-bars text-white me-2 fs-6"></i>
+          <span>Danh mục sản phẩm</span>
+        </div>
+        <ul class="main-navbar-nav d-none d-md-flex flex-grow-1 justify-content-around">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartphones">Điện thoại</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#accessories">Phụ kiện</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartwatch">Đồng hồ thông minh</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#trade-in">Thu cũ đổi mới</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#flash-deal">Khuyến mãi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#tech-corner">Tin công nghệ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav> 
+  <main class="auth-main">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-xl-11">
+
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb auth-breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+              <li class="breadcrumb-item"><a href="auth.html">Tài khoản</a></li>
+              <li class="breadcrumb-item active" aria-current="page" id="authBreadcrumbCurrent">Đăng nhập</li>
+            </ol>
+          </nav>
+          <div class="auth-card">
+            <div class="row g-0">
+
+              <div class="col-lg-5">
+                <div class="auth-brand-panel">
+                  <div>
+                    <span class="auth-member-badge">RUBY MEMBER</span>
+                    <h2 class="auth-brand-title">
+                      Kết nối đam mê.<br>
+                      Nâng tầm trải nghiệm.
+                    </h2>
+                    <p class="auth-brand-subtitle">
+                      Điện thoại, phụ kiện và đặc quyền dành riêng cho bạn.
+                    </p>
+                  </div>
+
+                  <div class="auth-hero-visual">
+                    <img src="images/dien-thoai-va-phu-kien-anh-gioi-thieu.png" alt="Điện thoại và phụ kiện Ruby Mobile" class="auth-hero-img">
+                  </div>
+
+                  <div class="auth-brand-trust-box">
+                    <div class="auth-trust-icon">
+                      <i class="fa-regular fa-shield-check"></i>
+                    </div>
+                    <div>
+                      <div class="auth-trust-title">An tâm chọn. Trọn trải nghiệm.</div>
+                      <p class="auth-trust-desc">Chính hãng &bull; Bảo hành &bull; Hỗ trợ tận tâm</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="auth-form-panel">
+                  <div class="auth-tabs-wrapper" id="authTabsWrapper" role="tablist" aria-label="Chuyển đổi đăng nhập và đăng ký">
+                    <button type="button" class="auth-tab-btn active" data-tab="login" role="tab" aria-selected="true">
+                      Đăng nhập
+                    </button>
+                    <button type="button" class="auth-tab-btn" data-tab="register" role="tab" aria-selected="false">
+                      Đăng ký
+                    </button>
+                  </div>
+
+                  <section id="loginView" aria-labelledby="loginHeading">
+                    <h1 class="auth-form-title" id="loginHeading">Chào mừng bạn trở lại!</h1>
+                    <p class="auth-form-subtitle">Đăng nhập để mua sắm và nhận ưu đãi thành viên.</p>
+
+                    <form id="loginForm" novalidate>
+                      <div class="mb-4">
+                        <label for="loginPhone" class="form-label auth-form-label">Số điện thoại</label>
+                        <input
+                          type="tel"
+                          id="loginPhone"
+                          class="form-control auth-input"
+                          placeholder="Nhập số điện thoại của bạn"
+                          autocomplete="tel"
+                          inputmode="numeric"
+                          required
+                        >
+                        <div class="invalid-feedback">
+                          Vui lòng nhập số điện thoại hợp lệ (10 chữ số, bắt đầu bằng 0).
+                        </div>
+                        <div class="auth-helper-text">Mã OTP sẽ được gửi đến số điện thoại này.</div>
+                      </div>
+
+                      <button type="submit" class="btn btn-ruby-primary w-100">
+                        Nhận mã OTP <i class="fa-regular fa-arrow-right ms-2"></i>
+                      </button>
+                    </form>
+
+                    <div class="auth-divider">hoặc tiếp tục với</div>
+
+                    <div class="row g-3">
+                      <div class="col-6">
+                        <button type="button" class="btn-social-auth" data-provider="Google">
+                          <i class="fa-brands fa-google social-google-icon"></i>
+                          <span>Google</span>
+                        </button>
+                      </div>
+                      <div class="col-6">
+                        <button type="button" class="btn-social-auth" data-provider="Zalo">
+                          <span class="social-zalo-badge">Z</span>
+                          <span>Zalo</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <p class="auth-switch-prompt">
+                      Chưa có tài khoản?
+                      <button type="button" class="auth-switch-link" id="goToRegisterBtn">Đăng ký ngay</button>
+                    </p>
+
+                    <div class="auth-security-pill">
+                      Xác thực bằng OTP &bull; Không cần ghi nhớ mật khẩu
+                    </div>
+                  </section>
+
+                  <section id="registerView" class="d-none" aria-labelledby="registerHeading">
+                    <h1 class="auth-form-title" id="registerHeading">Trở thành Ruby Member</h1>
+                    <p class="auth-form-subtitle">Tạo tài khoản để bắt đầu hành trình công nghệ của bạn.</p>
+
+                    <form id="registerForm" novalidate>
+                      <div class="mb-3">
+                        <label for="registerName" class="form-label auth-form-label">Họ và tên</label>
+                        <input
+                          type="text"
+                          id="registerName"
+                          class="form-control auth-input"
+                          placeholder="Nhập họ và tên"
+                          autocomplete="name"
+                          required
+                        >
+                        <div class="invalid-feedback">
+                          Vui lòng nhập họ và tên của bạn.
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label for="registerPhone" class="form-label auth-form-label">Số điện thoại</label>
+                        <input
+                          type="tel"
+                          id="registerPhone"
+                          class="form-control auth-input"
+                          placeholder="Nhập số điện thoại của bạn"
+                          autocomplete="tel"
+                          inputmode="numeric"
+                          required
+                        >
+                        <div class="invalid-feedback">
+                          Vui lòng nhập số điện thoại hợp lệ (10 chữ số, bắt đầu bằng 0).
+                        </div>
+                      </div>
+
+                      <div class="form-check auth-checkbox mb-4">
+                        <input class="form-check-input" type="checkbox" id="registerAgree" checked>
+                        <label class="form-check-label" for="registerAgree">
+                          Tôi đồng ý với
+                          <a href="index.html#policy-terms" class="auth-inline-link">Điều khoản sử dụng</a>
+                          và
+                          <a href="index.html#policy-privacy" class="auth-inline-link">Chính sách bảo mật</a>
+                          của Ruby Mobile.
+                        </label>
+                        <div id="registerAgreeError" class="text-danger small mt-1 d-none">
+                          Bạn cần đồng ý với điều khoản và chính sách bảo mật để tiếp tục.
+                        </div>
+                      </div>
+
+                      <button type="submit" class="btn btn-ruby-primary w-100">
+                        Tạo tài khoản <i class="fa-regular fa-arrow-right ms-2"></i>
+                      </button>
+                    </form>
+
+                    <div class="auth-divider">hoặc tiếp tục với</div>
+
+                    <div class="row g-3">
+                      <div class="col-6">
+                        <button type="button" class="btn-social-auth" data-provider="Google">
+                          <i class="fa-brands fa-google social-google-icon"></i>
+                          <span>Google</span>
+                        </button>
+                      </div>
+                      <div class="col-6">
+                        <button type="button" class="btn-social-auth" data-provider="Zalo">
+                          <span class="social-zalo-badge">Z</span>
+                          <span>Zalo</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <p class="auth-switch-prompt">
+                      Đã có tài khoản?
+                      <button type="button" class="auth-switch-link" id="goToLoginBtn">Đăng nhập</button>
+                    </p>
+                  </section>
+                  <section id="otpView" class="d-none" aria-labelledby="otpHeading">
+                    <button type="button" class="auth-back-btn" id="otpBackBtn">
+                      <i class="fa-regular fa-arrow-left"></i>
+                      <span id="otpBackText">Quay lại đăng nhập</span>
+                    </button>
+
+                    <div>
+                      <span class="auth-otp-badge">OTP</span>
+                    </div>
+
+                    <h1 class="auth-form-title" id="otpHeading">Xác thực số điện thoại</h1>
+                    <p class="auth-form-subtitle mb-2">Nhập mã gồm 6 chữ số đã gửi đến</p>
+
+                    <div class="auth-otp-phone-row">
+                      <span class="auth-otp-phone-value" id="otpMaskedPhone">09•• ••• 678</span>
+                      <button type="button" class="auth-switch-link" id="otpChangePhoneBtn">Đổi số điện thoại</button>
+                    </div>
+
+                    <form id="otpForm" novalidate>
+                      <div class="otp-inputs-group" aria-label="Nhập 6 chữ số mã OTP">
+                        <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 1">
+                        <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 2">
+                        <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 3">
+                        <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 4">
+                        <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 5">
+                        <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 6">
+                      </div>
+
+                      <button type="submit" class="btn btn-ruby-primary w-100" id="otpSubmitBtn" disabled>
+                        Xác nhận và tiếp tục
+                      </button>
+                    </form>
+
+                    <div class="auth-otp-resend" id="otpResendArea">
+                      Chưa nhận được mã? <span class="auth-otp-countdown ms-1">Gửi lại sau 00:30</span>
+                    </div>
+
+                    <p class="auth-otp-note">
+                      Mã có hiệu lực trong 5 phút. Không chia sẻ mã OTP với bất kỳ ai, kể cả nhân viên Ruby Mobile.
+                    </p>
+                  </section>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="auth-features-strip">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="auth-feature-item">
+                  <div class="auth-feature-icon">
+                    <i class="fa-regular fa-shield-check"></i>
+                  </div>
+                  <div>
+                    <div class="auth-feature-title">Sản phẩm chính hãng</div>
+                    <p class="auth-feature-desc">An tâm về nguồn gốc, chất lượng</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="auth-feature-item">
+                  <div class="auth-feature-icon">
+                    <i class="fa-regular fa-truck-fast"></i>
+                  </div>
+                  <div>
+                    <div class="auth-feature-title">Mua sắm thuận tiện</div>
+                    <p class="auth-feature-desc">Giao hàng và theo dõi đơn dễ dàng</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="auth-feature-item">
+                  <div class="auth-feature-icon">
+                    <i class="fa-regular fa-gift"></i>
+                  </div>
+                  <div>
+                    <div class="auth-feature-title">Đặc quyền thành viên</div>
+                    <p class="auth-feature-desc">Tích điểm, lưu ưu đãi yêu thích</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="authSuccessModal" tabindex="-1" aria-labelledby="authSuccessTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-body text-center p-4 p-md-5">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px; background-color: var(--ruby-light-pink); color: var(--dark-wine); font-size: 1.75rem;">
+            <i class="fa-regular fa-circle-check"></i>
+          </div>
+          <h4 class="fw-bold mb-2" id="authSuccessTitle">Xác thực thành công!</h4>
+          <p class="text-muted mb-4" id="authSuccessMessage">Chào mừng bạn đến với Ruby Mobile.</p>
+          <div class="d-flex gap-2 justify-content-center">
+            <a href="account.html" class="btn btn-ruby-primary px-4">Đến trang tài khoản</a>
+            <button type="button" class="btn btn-outline-secondary px-4 rounded-3" onclick="window.location.href='account.html'">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="newsletter-bar">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h3 class="newsletter-title"><i class="fa-regular fa-envelope me-2"></i>Không bỏ lỡ deal công nghệ bạn yêu</h3>
+          <p class="newsletter-subtitle">Đăng ký nhận bản tin khuyến mãi hàng tuần và nhận ngay voucher giảm 100.000đ.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex">
+            <input type="email" class="form-control newsletter-form-control" placeholder="Nhập địa chỉ email của bạn..." required>
+            <button type="submit" class="newsletter-btn">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer" id="about">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="footer-logo">
+          <p class="footer-slogan">
+            Cùng người bạn bắt trọn mọi khoảnh khắc. Hệ thống bán lẻ thiết bị di động và phụ kiện công nghệ chính hãng hàng đầu.
+          </p>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Trường Đại học Nghệ An (NAU), TP. Vinh, Tỉnh Nghệ An</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>Tổng đài miễn phí: <strong>1900 8989</strong> (8:00 - 21:30)</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email hỗ trợ: cskh@rubymobile.vn</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-heading">Về Ruby Mobile</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#intro">Giới thiệu công ty</a></li>
+            <li><a href="index.html#stores">Hệ thống cửa hàng</a></li>
+            <li><a href="index.html#careers">Tuyển dụng mới nhất</a></li>
+            <li><a href="index.html#news">Tin tức công nghệ</a></li>
+            <li><a href="index.html#contact">Liên hệ hợp tác</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-heading">Chính sách bán hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#policy-warranty">Chính sách bảo hành 1 đổi 1</a></li>
+            <li><a href="index.html#policy-return">Chính sách đổi trả 30 ngày</a></li>
+            <li><a href="index.html#policy-shipping">Chính sách vận chuyển toàn quốc</a></li>
+            <li><a href="index.html#policy-installment">Chính sách trả góp 0% lãi suất</a></li>
+            <li><a href="index.html#policy-privacy">Chính sách bảo mật thông tin</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Hỗ trợ khách hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart-orders.html">Hướng dẫn mua hàng online</a></li>
+            <li><a href="cart-orders.html">Tra cứu đơn hàng trực tuyến</a></li>
+            <li><a href="auth.html">Quyền lợi thành viên R-Member</a></li>
+            <li><a href="notifications.html">Trung tâm thông báo ưu đãi</a></li>
+            <li><a href="auth.html">Đăng nhập / Đăng ký tài khoản</a></li>
+          </ul>
+
+          <div class="mt-3 pt-2">
+            <div class="small text-white-50 mb-2">Kết nối với chúng tôi:</div>
+            <div class="d-flex gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-1">
+          © 2026 Ruby Mobile. Đồ án học phần: Thiết kế Web - Lớp CNTT K12 - Trường Đại học Nghệ An.
+        </p>
+        <p class="mb-0 text-white-50 small">
+          Thành viên thực hiện: Nhóm 10 | GV hướng dẫn: ThS. Nguyễn Thị Ngọc Thành
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

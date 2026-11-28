@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng của bạn - Ruby Mobile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/duyplus/fontawesome-pro/css/all.min.css">
+
+  <link rel="stylesheet" href="css/common.css">
+
+  <link rel="stylesheet" href="css/cart-orders.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-bar-left d-flex align-items-center gap-2">
+        <span>Công nghệ bạn cần. Giá tốt bạn muốn.</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center">
+        <a href="index.html#about">Về Ruby Mobile</a>
+        <span class="top-bar-divider">|</span>
+        <a href="index.html#stores">Hệ thống cửa hàng</a>
+        <span class="top-bar-divider">|</span>
+        <a href="cart-orders.html">Tra cứu đơn hàng</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-header">
+    <div class="container">
+      <div class="row align-items-center g-2 g-md-3">
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="index.html" class="d-inline-block">
+            <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="brand-logo-img">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-5 order-3 order-md-2">
+          <div class="search-form-wrapper">
+            <form action="product-detail.html" method="GET" class="position-relative">
+              <input type="text" class="form-control header-search-input" placeholder="Bạn đang tìm điện thoại, phụ kiện nào?" autocomplete="off">
+              <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+                <i class="fa-regular fa-magnifying-glass" style="color: rgb(128, 14, 19);"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-5 order-2 order-md-3 d-flex justify-content-end align-items-center gap-1 gap-lg-3">
+          
+          <a href="index.html#stores" class="header-action-item d-none d-lg-flex">
+            <span class="header-action-icon">
+              <i class="fa-light fa-location-dot" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Cửa hàng</span>
+          </a>
+
+          <a href="notifications.html" class="header-action-item d-none d-sm-flex position-relative">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-bell" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Thông báo</span>
+            <span class="header-badge">3</span>
+          </a>
+
+          <a href="auth.html" class="header-action-item">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-user" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span class="d-none d-sm-inline">Đăng nhập</span>
+          </a>
+
+          <a href="cart-orders.html" class="cart-pill-btn">
+            <span class="position-relative d-flex align-items-center">
+              <i class="fa-regular fa-cart-shopping me-1" style="color: rgb(128, 14, 19);"></i>
+              <span id="cartBadgeCount" class="badge rounded-pill bg-danger ms-1">0</span>
+            </span>
+            <span class="d-none d-md-inline">Giỏ hàng</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="d-flex align-items-center">
+        
+        <div class="navbar-category-btn me-3" role="button" data-bs-toggle="collapse" data-bs-target="#categorySidebarCollapse" aria-expanded="false">
+          <i class="fa-regular fa-bars text-white me-2 fs-6"></i>
+          <span>Danh mục sản phẩm</span>
+        </div>
+
+        <ul class="main-navbar-nav d-none d-md-flex flex-grow-1 justify-content-around">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartphones">Điện thoại</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#accessories">Phụ kiện</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#smartwatch">Đồng hồ thông minh</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#trade-in">Thu cũ đổi mới</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#flash-deal">Khuyến mãi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="index.html#tech-corner">Tin công nghệ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="breadcrumb-section">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Trang chủ</a> &gt; <span class="text-dark">Giỏ hàng</span>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1 class="cart-page-title">Giỏ hàng của bạn</h1>
+          <p class="cart-page-subtitle">Chỉ còn một bước để công nghệ yêu thích đến tay bạn.</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="steps-indicator">
+            
+            <div class="step-item active">
+              <div class="step-badge">1</div>
+              <span class="step-text ms-1">Giỏ hàng</span>
+            </div>
+            
+            <div class="step-item inactive">
+              <div class="step-badge">2</div>
+              <span class="step-text ms-1">Thanh toán</span>
+            </div>
+            
+            <div class="step-item inactive">
+              <div class="step-badge">3</div>
+              <span class="step-text ms-1">Hoàn tất</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="py-3">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-8">
+
+          <div class="custom-card">
+            <div class="card-heading-wrap">
+              <h2 class="card-main-title">
+                Sản phẩm trong đơn hàng
+                <span class="badge-item-count" id="itemCountBadge">1</span>
+              </h2>
+              <a href="index.html" class="card-action-link">Tiếp tục mua sắm &gt;</a>
+            </div>
+
+            <div class="cart-product-row" id="cartMainProduct">
+              <img src="./images/anh-samsung-galaxy-a57-5g.png" alt="Samsung Galaxy A57 5G" class="cart-product-thumb">
+              
+              <div class="cart-product-details">
+                <h3 class="product-item-title">Samsung Galaxy A57 5G - 8GB/128GB</h3>
+                <div class="product-variant-meta">Màu: Xám</div>
+
+                <div class="dropdown d-inline-block">
+                  <div class="warranty-dropdown-box" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-regular fa-shield-check text-danger me-1"></i>
+                    <span id="warrantySelectedText">Chọn Bảo hành Hcare</span>
+                    <i class="fa-regular fa-chevron-down ms-1 text-muted" style="font-size: 11px;"></i>
+                  </div>
+                  <ul class="dropdown-menu shadow-sm">
+                    <li><a class="dropdown-item active" href="javascript:void(0)" onclick="selectWarranty('Chọn Bảo hành Hcare')"><i class="fas fa-shield-alt text-danger me-2"></i>Chọn Bảo hành Hcare (Mặc định)</a></li>
+                    <li><a class="dropdown-item" href="javascript:void(0)" onclick="selectWarranty('Hcare VIP 1 đổi 1 (+390.000đ)')"><i class="fas fa-crown text-warning me-2"></i>Hcare VIP 1 đổi 1 (+390.000đ)</a></li>
+                    <li><a class="dropdown-item" href="javascript:void(0)" onclick="selectWarranty('Hcare Rơi vỡ / Vào nước (+590.000đ)')"><i class="fas fa-umbrella text-primary me-2"></i>Hcare Rơi vỡ / Vào nước (+590.000đ)</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="cart-product-pricing">
+                <div class="item-main-price" id="productPriceDisplay">10.990.000đ</div>
+                <div class="quantity-controls-wrap">
+                  <span class="text-muted small">Số lượng:</span>
+                  <div class="quantity-stepper">
+                    <button type="button" id="btnQtyMinus"><i class="fa-solid fa-minus"></i></button>
+                    <input type="text" id="cartQuantityInput" value="1" readonly>
+                    <button type="button" id="btnQtyPlus"><i class="fa-solid fa-plus"></i></button>
+                  </div>
+                  <button type="button" class="delete-cart-item-btn" title="Xóa khỏi giỏ hàng" onclick="removeMainProduct()">
+                    <i class="fa-regular fa-trash-can text-secondary" style="font-size: 16px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-card">
+            <div class="card-heading-wrap mb-2">
+              <div>
+                <h2 class="card-main-title">Mua kèm giá tốt</h2>
+                <div class="cross-sell-subtitle">Giảm đến 50% cho phụ kiện khi mua cùng điện thoại</div>
+              </div>
+              <a href="#" id="btnToggleCrossSell" class="card-action-link text-muted fw-normal">Thu gọn</a>
+            </div>
+
+            <div id="crossSellBody">
+              
+              <div class="accessory-filter-pills">
+                <button type="button" class="filter-pill-btn active" data-filter="all">Tất cả</button>
+                <button type="button" class="filter-pill-btn" data-filter="charger">Củ sạc</button>
+                <button type="button" class="filter-pill-btn" data-filter="cable">Bộ củ cáp</button>
+                <button type="button" class="filter-pill-btn" data-filter="case">Ốp lưng</button>
+                <button type="button" class="filter-pill-btn" data-filter="headphone">Tai nghe</button>
+                <button type="button" class="filter-pill-btn" data-filter="screen">Tấm dán màn hình</button>
+              </div>
+
+              <div class="accessory-cards-row">
+                
+                <div class="accessory-single-card" data-category="charger">
+                  <img src="./images/anh-cu-sac-samsung-type-c-25w.png" alt="Củ sạc Samsung 25W" class="accessory-thumb">
+                  <div class="accessory-card-content">
+                    <h4 class="accessory-title">Củ sạc Samsung 25W (không kèm cáp)</h4>
+                    <div class="accessory-price-row">
+                      <span class="acc-current-price">270.000đ</span>
+                      <span class="acc-old-price">349.000đ</span>
+                    </div>
+                    <button type="button" class="btn-select-accessory">Chọn mua +</button>
+                  </div>
+                </div>
+
+                <div class="accessory-single-card" data-category="charger">
+                  <img src="./images/anh-cu-sac-samsung-45w.png" alt="Củ sạc Samsung 45W" class="accessory-thumb">
+                  <div class="accessory-card-content">
+                    <h4 class="accessory-title">Củ sạc Samsung 45W (không kèm cáp)</h4>
+                    <div class="accessory-price-row">
+                      <span class="acc-current-price">590.000đ</span>
+                      <span class="acc-old-price">690.000đ</span>
+                    </div>
+                    <button type="button" class="btn-select-accessory">Chọn mua +</button>
+                  </div>
+                </div>
+
+                <div class="accessory-single-card" data-category="cable">
+                  <img src="./images/anh-cu-sac-samsung-45w-kem-cap.png" alt="Củ sạc Samsung 45W kèm cáp" class="accessory-thumb">
+                  <div class="accessory-card-content">
+                    <h4 class="accessory-title">Củ sạc Samsung 45W kèm cáp</h4>
+                    <div class="accessory-price-row">
+                      <span class="acc-current-price">790.000đ</span>
+                      <span class="acc-old-price">1.090.000đ</span>
+                    </div>
+                    <button type="button" class="btn-select-accessory">Chọn mua +</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-card">
+            <div class="card-heading-wrap">
+              <h2 class="card-main-title">Thông tin người đặt hàng</h2>
+              <a href="javascript:void(0)" class="card-action-link" data-bs-toggle="modal" data-bs-target="#editCustomerModal">Chỉnh sửa</a>
+            </div>
+
+            <div class="customer-info-box">
+              <div class="customer-avatar-icon">
+                <i class="fa-regular fa-user" style="color: var(--dark-wine); font-size: 18px;"></i>
+              </div>
+              <div>
+                <div class="customer-name" id="displayCustomerName">Lê Thành Công</div>
+                <div class="customer-contact-info">
+                  <span>Số điện thoại: <strong id="displayCustomerPhone" class="fw-semibold">0972254428</strong></span>
+                  <span>Email: <strong id="displayCustomerEmail" class="fw-normal">hcntkpvna0701@gmail.com</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-card">
+            <div class="card-heading-wrap">
+              <h2 class="card-main-title">Hình thức nhận hàng</h2>
+            </div>
+
+            <div class="delivery-tabs-toggle">
+              <div class="delivery-tab-btn active" id="tabPickupStore">
+                <i class="fa-solid fa-store"></i>
+                <span>Nhận tại cửa hàng</span>
+              </div>
+              <div class="delivery-tab-btn" id="tabHomeDelivery">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span>Nhận tại nhà</span>
+              </div>
+            </div>
+
+            <div id="pickupStoreContent">
+              
+              <div class="store-filter-row">
+                <div class="position-relative">
+                  <input type="text" id="storeSearchInput" class="store-search-field" placeholder="Tìm theo tên đường, cửa hàng...">
+                </div>
+                <div>
+                  <select id="storeRegionSelect" class="store-select-field">
+                    <option value="all">Tất cả khu vực</option>
+                    <option value="Bắc Ninh">Bắc Ninh</option>
+                    <option value="Cà Mau">Cà Mau</option>
+                    <option value="Cần Thơ">Cần Thơ</option>
+                    <option value="Gia Lai">Gia Lai</option>
+                    <option value="Nghệ An">Nghệ An</option>
+                    <option value="Hà Nội">Hà Nội</option>
+                    <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="store-list-meta-header">
+                <div><strong>Đang có sẵn hàng</strong> (101 cửa hàng)</div>
+                <div>Chọn cửa hàng bạn muốn nhận</div>
+              </div>
+
+              <div class="store-radio-list-scroll">
+                
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">258 Ngô Gia Tự, Phường Kinh Bắc, Bắc Ninh</span>
+                  </div>
+                  <div class="store-item-phone">0936.881.212</div>
+                </div>
+
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">40 Trần Phú, Phường Từ Sơn, Bắc Ninh</span>
+                  </div>
+                  <div class="store-item-phone">0886.860.338</div>
+                </div>
+
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">04 Trần Hưng Đạo, Phường Tân Thành, Cà Mau</span>
+                  </div>
+                  <div class="store-item-phone">0763.928.899</div>
+                </div>
+
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">182 Trần Phú, Phường Bạc Liêu, Cà Mau</span>
+                  </div>
+                  <div class="store-item-phone">0794.928.899</div>
+                </div>
+
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">231A đường 3/2, Phường Tân An, Cần Thơ</span>
+                  </div>
+                  <div class="store-item-phone">0828.522.255</div>
+                </div>
+
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">100-102 Tăng Bạt Hổ, Phường Quy Nhơn, Gia Lai</span>
+                  </div>
+                  <div class="store-item-phone">0896.238.383</div>
+                </div>
+
+                <div class="store-radio-item">
+                  <div class="store-item-left">
+                    <div class="store-custom-radio"></div>
+                    <span class="store-name-text">38 Trần Phú, Phường Pleiku, Gia Lai</span>
+                  </div>
+                  <div class="store-item-phone">0899.883.383</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="homeDeliveryContent" style="display: none;">
+              <div class="row g-3 mt-1">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Tỉnh / Thành phố *</label>
+                  <select class="form-select form-select-sm">
+                    <option selected>Nghệ An</option>
+                    <option>Hà Nội</option>
+                    <option>TP. Hồ Chí Minh</option>
+                    <option>Đà Nẵng</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Quận / Huyện *</label>
+                  <select class="form-select form-select-sm">
+                    <option selected>Thành phố Vinh</option>
+                    <option>Hưng Nguyên</option>
+                    <option>Nghi Lộc</option>
+                    <option>Cửa Lò</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Địa chỉ cụ thể (Số nhà, tên đường, phường/xã) *</label>
+                  <input type="text" class="form-control form-control-sm" placeholder="Ví dụ: 128 Nguyễn Du, P. Bến Thủy">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-card">
+            <h2 class="card-main-title mb-3">Ghi chú</h2>
+            <textarea class="order-note-textarea" placeholder="Ghi chú cho đơn hàng (thời gian nhận, yêu cầu đóng gói...)"></textarea>
+            
+            <label class="vat-checkbox-label">
+              <input type="checkbox" id="vatInvoiceCheck" class="form-check-input mt-0 me-1">
+              <span>Yêu cầu xuất hóa đơn công ty</span>
+            </label>
+
+            <div id="vatInvoiceFields" class="row g-2 mt-2" style="display: none; background: #faf8f8; padding: 12px; border-radius: 8px;">
+              <div class="col-md-6">
+                <input type="text" class="form-control form-control-sm" placeholder="Tên công ty / Doanh nghiệp *">
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control form-control-sm" placeholder="Mã số thuế (MST) *">
+              </div>
+              <div class="col-12">
+                <input type="text" class="form-control form-control-sm" placeholder="Địa chỉ công ty đăng ký thuế *">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+          <div class="custom-card promo-coupon-card">
+            <div class="promo-row-clickable" data-bs-toggle="modal" data-bs-target="#couponModal">
+              <div class="promo-row-left">
+                <i class="fa-regular fa-ticket" style="color: var(--dark-wine); font-size: 18px;"></i>
+                <span>Thêm mã giảm giá</span>
+              </div>
+              <div>
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle me-1" id="couponDisplayTag" style="font-size: 11px;">Chưa chọn</span>
+                <i class="fa-regular fa-chevron-right text-muted" style="font-size: 12px;"></i>
+              </div>
+            </div>
+            
+            <div class="promo-row-clickable mt-1">
+              <div class="promo-row-left">
+                <i class="fa-regular fa-gift" style="color: var(--dark-wine); font-size: 18px;"></i>
+                <span class="text-dark fw-semibold">Ưu đãi kèm theo</span>
+              </div>
+              <span class="promo-badge-tag">(0) Ưu đãi</span>
+            </div>
+          </div>
+
+          <div class="custom-card">
+            <h2 class="card-main-title mb-3">Phương thức thanh toán</h2>
+
+            <div class="payment-method-option selected">
+              <div class="payment-radio-indicator"></div>
+              <div class="payment-icon-wrap">
+                <i class="fa-regular fa-money-bill-wave" style="color: var(--dark-wine); font-size: 18px;"></i>
+              </div>
+              <div class="payment-text-info">
+                <div class="payment-title">Thanh toán khi nhận hàng</div>
+                <div class="payment-desc">Tiền mặt / Thẻ khi nhận hàng</div>
+              </div>
+            </div>
+
+            <div class="payment-method-option">
+              <div class="payment-radio-indicator"></div>
+              <div class="payment-icon-wrap">
+                <i class="fa-regular fa-credit-card" style="color: var(--dark-wine); font-size: 18px;"></i>
+              </div>
+              <div class="payment-text-info">
+                <div class="payment-title">Thanh toán qua Bảo Kim</div>
+                <div class="payment-desc">Thanh toán trực tuyến</div>
+              </div>
+            </div>
+
+            <div class="payment-method-option">
+              <div class="payment-radio-indicator"></div>
+              <div class="payment-icon-wrap">
+                <i class="fa-regular fa-clock-rotate-left" style="color: var(--dark-wine); font-size: 18px;"></i>
+              </div>
+              <div class="payment-text-info">
+                <div class="payment-title">Kredivo - Mua trước trả sau</div>
+                <div class="payment-desc">Linh hoạt kỳ hạn thanh toán</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-card">
+            <h2 class="card-main-title mb-3">Thông tin thanh toán</h2>
+
+            <div class="billing-calc-row">
+              <span class="billing-label" id="summaryItemCountLabel">Tổng tiền (1 sản phẩm)</span>
+              <span class="billing-value" id="summarySubtotal">10.990.000đ</span>
+            </div>
+
+            <div class="billing-calc-row">
+              <span class="billing-label">Tổng khuyến mãi</span>
+              <span class="billing-value text-success" id="summaryDiscount">-0đ</span>
+            </div>
+            <div class="billing-sub-discount">
+              Giảm giá sản phẩm: <span class="fw-semibold">0đ</span>
+            </div>
+
+            <div class="billing-divider"></div>
+
+            <div class="billing-total-row">
+              <span class="billing-total-label">Cần thanh toán</span>
+              <span class="billing-total-number" id="summaryTotal">10.990.000đ</span>
+            </div>
+            <div class="billing-vat-note">(Đã bao gồm VAT)</div>
+
+            <button type="button" class="btn-checkout-order disabled-state" id="btnCheckoutOrder" disabled>
+              ĐẶT HÀNG
+            </button>
+            <div class="checkout-hint-msg" id="checkoutHintMsg">Vui lòng chọn cửa hàng nhận hàng</div>
+
+            <label class="agreement-checkbox-wrap">
+              <input type="checkbox" id="termsAgreementCheck" checked>
+              <span>
+                Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách xử lý dữ liệu cá nhân</a> của Ruby Mobile
+              </span>
+            </label>
+          </div>
+
+          <div class="support-hotline-card">
+            <div class="hotline-icon-wrap">
+              <i class="fa-light fa-headset" style="color: var(--dark-wine); font-size: 24px;"></i>
+            </div>
+            <div>
+              <div class="hotline-title-text">Cần hỗ trợ đặt hàng?</div>
+              <div class="hotline-phone-number">1900 6868</div>
+              <div class="hotline-timing-note">Miễn phí • 8:00 - 22:00 mỗi ngày</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="commitments-strip">
+    <div class="container">
+      <div class="row g-4">
+        
+        <div class="col-6 col-lg-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-badge-check" style="color: var(--dark-wine); font-size: 28px;"></i>
+            </div>
+            <div>
+              <div class="commitment-title">100% chính hãng</div>
+              <div class="commitment-desc">An tâm mua sắm tại Ruby Mobile</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-truck" style="color: var(--dark-wine); font-size: 28px;"></i>
+            </div>
+            <div>
+              <div class="commitment-title">Giao hàng toàn quốc</div>
+              <div class="commitment-desc">Nhanh chóng, an toàn, tiện lợi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-arrow-rotate-left" style="color: var(--dark-wine); font-size: 28px;"></i>
+            </div>
+            <div>
+              <div class="commitment-title">Đổi trả dễ dàng</div>
+              <div class="commitment-desc">Hỗ trợ theo chính sách sản phẩm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-comments" style="color: var(--dark-wine); font-size: 28px;"></i>
+            </div>
+            <div>
+              <div class="commitment-title">Tư vấn tận tâm</div>
+              <div class="commitment-desc">Đồng hành cùng bạn mỗi ngày</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="newsletter-bar">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h3 class="newsletter-title"><i class="fa-regular fa-envelope me-2"></i>Không bỏ lỡ deal công nghệ bạn yêu</h3>
+          <p class="newsletter-subtitle">Đăng ký nhận bản tin khuyến mãi hàng tuần và nhận ngay voucher giảm 100.000đ.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex">
+            <input type="email" class="form-control newsletter-form-control" placeholder="Nhập địa chỉ email của bạn..." required>
+            <button type="submit" class="newsletter-btn">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer" id="about">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="footer-logo">
+          <p class="footer-slogan">
+            Cùng người bạn bắt trọn mọi khoảnh khắc. Hệ thống bán lẻ thiết bị di động và phụ kiện công nghệ chính hãng hàng đầu.
+          </p>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Trường Đại học Nghệ An (NAU), TP. Vinh, Tỉnh Nghệ An</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>Tổng đài miễn phí: <strong>1900 8989</strong> (8:00 - 21:30)</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email hỗ trợ: cskh@rubymobile.vn</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-heading">Về Ruby Mobile</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#intro">Giới thiệu công ty</a></li>
+            <li><a href="index.html#stores">Hệ thống cửa hàng</a></li>
+            <li><a href="index.html#careers">Tuyển dụng mới nhất</a></li>
+            <li><a href="index.html#news">Tin tức công nghệ</a></li>
+            <li><a href="index.html#contact">Liên hệ hợp tác</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-heading">Chính sách bán hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#policy-warranty">Chính sách bảo hành 1 đổi 1</a></li>
+            <li><a href="index.html#policy-return">Chính sách đổi trả 30 ngày</a></li>
+            <li><a href="index.html#policy-shipping">Chính sách vận chuyển toàn quốc</a></li>
+            <li><a href="index.html#policy-installment">Chính sách trả góp 0% lãi suất</a></li>
+            <li><a href="index.html#policy-privacy">Chính sách bảo mật thông tin</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Hỗ trợ khách hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart-orders.html">Hướng dẫn mua hàng online</a></li>
+            <li><a href="cart-orders.html">Tra cứu đơn hàng trực tuyến</a></li>
+            <li><a href="auth.html">Quyền lợi thành viên R-Member</a></li>
+            <li><a href="notifications.html">Trung tâm thông báo ưu đãi</a></li>
+            <li><a href="auth.html">Đăng nhập / Đăng ký tài khoản</a></li>
+          </ul>
+          
+          <div class="mt-3 pt-2">
+            <div class="small text-white-50 mb-2">Kết nối với chúng tôi:</div>
+            <div class="d-flex gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-1">
+          © 2026 Ruby Mobile. Đồ án học phần: Thiết kế Web - Lớp CNTT K12 - Trường Đại học Nghệ An.
+        </p>
+        <p class="mb-0 text-white-50 small">
+          Thành viên thực hiện: Nhóm 10 | GV hướng dẫn: ThS. Nguyễn Thị Ngọc Thành
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="couponModal" tabindex="-1" aria-labelledby="couponModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="couponModalLabel"><i class="fa-solid fa-ticket text-danger me-2"></i>Áp dụng mã giảm giá</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="input-group mb-2">
+            <input type="text" id="couponCodeInput" class="form-control" placeholder="Nhập mã (Ví dụ: RUBYMOBILE)">
+            <button class="btn btn-danger" type="button" id="btnApplyCoupon" style="background-color: var(--dark-wine); border-color: var(--dark-wine);">Áp dụng</button>
+          </div>
+          <div id="couponFeedbackMsg" class="small mb-3"></div>
+          
+          <div class="border rounded p-3 bg-light">
+            <div class="small fw-semibold text-muted mb-2">Mã ưu đãi có sẵn cho bạn:</div>
+            <div class="d-flex justify-content-between align-items-center p-2 bg-white rounded border mb-2">
+              <div>
+                <strong class="text-danger">RUBYMOBILE</strong>
+                <div class="small text-muted">Giảm ngay 200.000đ cho đơn từ 5 triệu</div>
+              </div>
+              <button class="btn btn-sm btn-outline-danger" onclick="document.getElementById('couponCodeInput').value='RUBYMOBILE'">Dùng ngay</button>
+            </div>
+            <div class="d-flex justify-content-between align-items-center p-2 bg-white rounded border">
+              <div>
+                <strong class="text-danger">SALE50</strong>
+                <div class="small text-muted">Ưu đãi phụ kiện sinh viên công nghệ</div>
+              </div>
+              <button class="btn btn-sm btn-outline-danger" onclick="document.getElementById('couponCodeInput').value='SALE50'">Dùng ngay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="editCustomerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fa-solid fa-user-pen text-danger me-2"></i>Chỉnh sửa thông tin người nhận</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form onsubmit="saveCustomerInfo(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Họ và tên *</label>
+              <input type="text" id="inputEditName" class="form-control" value="Lê Thành Công" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Số điện thoại *</label>
+              <input type="tel" id="inputEditPhone" class="form-control" value="0972254428" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Email nhận hóa đơn *</label>
+              <input type="email" id="inputEditEmail" class="form-control" value="hcntkpvna0701@gmail.com" required>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-danger" style="background-color: var(--dark-wine); border-color: var(--dark-wine);">Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-4">
+        <div class="my-3">
+          <i class="fa-solid fa-circle-check text-success" style="font-size: 54px;"></i>
+        </div>
+        <h4 class="fw-bold" style="color: var(--rich-mahogany);">Đặt hàng thành công!</h4>
+        <p class="text-muted small">Cảm ơn bạn đã lựa chọn Ruby Mobile. Mã đơn hàng của bạn là:</p>
+        <div class="badge bg-danger-subtle text-danger fs-5 py-2 px-3 mb-3" id="orderSuccessModalNumber">RB982741</div>
+        <p class="text-muted small">Nhân viên Ruby Mobile sẽ liên hệ qua số điện thoại <strong id="successPhone">0972254428</strong> để xác nhận và chuẩn bị sản phẩm trước khi giao.</p>
+        <div class="mt-3">
+          <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal" style="background-color: var(--dark-wine); border-color: var(--dark-wine);">Tiếp tục mua sắm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+  <script src="js/cart-orders.js"></script>
+
+  <script>
+    function selectWarranty(text) {
+      document.getElementById('warrantySelectedText').textContent = text;
+    }
+
+    function removeMainProduct() {
+      if (confirm('Bạn có chắc chắn muốn bỏ sản phẩm này khỏi giỏ hàng?')) {
+        const row = document.getElementById('cartMainProduct');
+        if (row) {
+          row.innerHTML = '<div class="alert alert-warning w-100 my-3 text-center">Giỏ hàng của bạn đang trống. <a href="index.html" class="fw-bold text-danger">Quay lại mua sắm</a></div>';
+        }
+      }
+    }
+
+    function saveCustomerInfo(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputEditName').value;
+      const phone = document.getElementById('inputEditPhone').value;
+      const email = document.getElementById('inputEditEmail').value;
+
+      document.getElementById('displayCustomerName').textContent = name;
+      document.getElementById('displayCustomerPhone').textContent = phone;
+      document.getElementById('displayCustomerEmail').textContent = email;
+      document.getElementById('successPhone').textContent = phone;
+
+      const modalEl = document.getElementById('editCustomerModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruby Mobile - Thế Giới Điện Thoại & Phụ Kiện Công Nghệ Chính Hãng</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/duyplus/fontawesome-pro/css/all.min.css">
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <h1 class="visually-hidden">Ruby Mobile - Thế Giới Điện Thoại &amp; Phụ Kiện Công Nghệ Chính Hãng</h1>
+
+  <header class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-bar-left d-flex align-items-center gap-2">
+        <span>Công nghệ bạn cần. Giá tốt bạn muốn.</span>
+      </div>
+      <div class="top-bar-right d-flex align-items-center">
+        <a href="#about">Về Ruby Mobile</a>
+        <span class="top-bar-divider">|</span>
+        <a href="#stores">Hệ thống cửa hàng</a>
+        <span class="top-bar-divider">|</span>
+        <a href="cart-orders.html">Tra cứu đơn hàng</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-header">
+    <div class="container">
+      <div class="row align-items-center g-2 g-md-3">
+        
+        <div class="col-6 col-md-3 col-lg-2">
+          <a href="index.html" class="d-inline-block">
+            <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="brand-logo-img">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-5 order-3 order-md-2">
+          <div class="search-form-wrapper">
+            <form action="product-detail.html" method="GET" class="position-relative">
+              <input type="text" class="form-control header-search-input" placeholder="Bạn đang tìm điện thoại, phụ kiện nào?" autocomplete="off">
+              <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+                <i class="fa-regular fa-magnifying-glass" style="color: rgb(128, 14, 19);"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-5 order-2 order-md-3 d-flex justify-content-end align-items-center gap-1 gap-lg-3">
+          
+          <a href="#stores" class="header-action-item d-none d-lg-flex">
+            <span class="header-action-icon">
+              <i class="fa-light fa-location-dot" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Cửa hàng</span>
+          </a>
+
+          <a href="notifications.html" class="header-action-item d-none d-sm-flex position-relative">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-bell" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span>Thông báo</span>
+            <span class="header-badge">3</span>
+          </a>
+
+          <a href="auth.html" class="header-action-item">
+            <span class="header-action-icon">
+              <i class="fa-regular fa-user" style="color: rgb(128, 14, 19);"></i>
+            </span>
+            <span class="d-none d-sm-inline">Đăng nhập</span>
+          </a>
+
+          <a href="cart-orders.html" class="cart-pill-btn">
+            <span class="position-relative d-flex align-items-center">
+              <i class="fa-regular fa-cart-shopping me-1" style="color: rgb(128, 14, 19);"></i>
+              <span id="cartBadgeCount" class="badge rounded-pill bg-danger ms-1">0</span>
+            </span>
+            <span class="d-none d-md-inline">Giỏ hàng</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="d-flex align-items-center">
+        
+        <div class="navbar-category-btn me-3" role="button" data-bs-toggle="collapse" data-bs-target="#categorySidebarCollapse" aria-expanded="false">
+          <i class="fa-regular fa-bars text-white me-2 fs-6"></i>
+          <span>Danh mục sản phẩm</span>
+        </div>
+
+        <ul class="main-navbar-nav d-none d-md-flex flex-grow-1 justify-content-around">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#smartphones">Điện thoại</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#accessories">Phụ kiện</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#smartwatch">Đồng hồ thông minh</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#trade-in">Thu cũ đổi mới</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#flash-deal">Khuyến mãi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#tech-corner">Tin công nghệ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-section">
+    <div class="container">
+      <div class="row g-3 align-items-stretch">
+
+        <div class="col-lg-2 d-none d-lg-block">
+          <aside class="category-sidebar">
+            <a href="#smartphones" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-light fa-mobile" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Điện thoại</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#accessories" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-light fa-ear-muffs" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Tai nghe, âm thanh</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#accessories" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-light fa-bolt" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Sạc, cáp & pin</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#accessories" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-regular fa-shield" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Ốp lưng, bao da</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#smartwatch" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-light fa-watch-smart" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Đồng hồ thông minh</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#tablets" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-light fa-tablet" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Máy tính bảng</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#accessories" class="category-menu-item">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-regular fa-cart-shopping" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Phụ kiện khác</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow"></i>
+            </a>
+
+            <a href="#flash-deal" class="category-menu-item text-danger fw-semibold">
+              <span class="category-menu-item-left">
+                <span class="category-menu-icon"><i class="fa-sharp fa-light fa-gift" style="color: rgb(128, 14, 19);"></i></span>
+                <span>Ưu đãi hôm nay</span>
+              </span>
+              <i class="fa-solid fa-chevron-right category-menu-arrow text-danger"></i>
+            </a>
+          </aside>
+        </div>
+
+        <div class="col-lg-10 col-12">
+          <div class="hero-banner-wrapper">
+            <a href="javascript:void(0)" class="hero-main-banner" id="heroBannerLink" aria-label="Xem chi tiết sản phẩm">
+              
+              <img src="images/banner-iphone-18-pro-max.jpg" alt="iPhone 18 Pro Max Banner" class="hero-banner-img" id="heroImg">
+            </a>
+
+            <div class="hero-banner-nav">
+              <div class="hero-tab-item active" data-index="0">
+                <div class="hero-tab-title">iPhone 18 Pro Max</div>
+                <p class="hero-tab-desc">Mạnh mẽ & Thông minh</p>
+              </div>
+              <div class="hero-tab-item" data-index="1">
+                <div class="hero-tab-title">Galaxy S26 Ultra</div>
+                <p class="hero-tab-desc">Khám phá Galaxy AI</p>
+              </div>
+              <div class="hero-tab-item" data-index="2">
+                <div class="hero-tab-title">Xiaomi 17 Ultra</div>
+                <p class="hero-tab-desc">Đỉnh cao Leica</p>
+              </div>
+              <div class="hero-tab-item" data-index="3">
+                <div class="hero-tab-title">Vivo X300 Ultra</div>
+                <p class="hero-tab-desc">Camera ZEISS</p>
+              </div>
+              <div class="hero-tab-item" data-index="4">
+                <div class="hero-tab-title">iQOO 15</div>
+                <p class="hero-tab-desc">Gaming cực đỉnh</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="commitment-bar">
+      <div class="row g-2 g-md-3">
+        
+        <div class="col-6 col-md-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-shield" style="color: rgb(128, 14, 19);"></i>
+            </div>
+            <div>
+              <div class="commitment-title">100% Chính hãng</div>
+              <p class="commitment-desc">Chất lượng khẳng định</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-truck" style="color: rgb(128, 14, 19);"></i>
+            </div>
+            <div>
+              <div class="commitment-title">Giao hàng toàn quốc</div>
+              <p class="commitment-desc">Nhanh chóng & an toàn</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-regular fa-arrows-rotate-reverse" style="color: rgb(128, 14, 19);"></i>
+            </div>
+            <div>
+              <div class="commitment-title">Đổi trả dễ dàng</div>
+              <p class="commitment-desc">30 ngày dùng thử miễn phí</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="commitment-item">
+            <div class="commitment-icon-wrap">
+              <i class="fa-light fa-ear-muffs" style="color: rgb(128, 14, 19);"></i>
+            </div>
+            <div>
+              <div class="commitment-title">Hỗ trợ tận tâm</div>
+              <p class="commitment-desc">24/7 giải đáp mọi thắc mắc</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="container mb-4">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fa-solid fa-crown text-warning"></i>
+        <span>Thương hiệu yêu thích</span>
+      </h2>
+    </div>
+
+    <div class="brand-marquee-container">
+      <div class="brand-marquee-track">
+        
+        <div class="brand-marquee-group">
+          <a href="#apple" class="brand-card" title="Apple"><img src="images/apple.png" alt="Apple"></a>
+          <a href="#samsung" class="brand-card" title="Samsung"><img src="images/samsung.png" alt="Samsung"></a>
+          <a href="#xiaomi" class="brand-card" title="Xiaomi"><img src="images/xiaomi.png" alt="Xiaomi"></a>
+          <a href="#oppo" class="brand-card" title="OPPO"><img src="images/oppo.png" alt="OPPO"></a>
+          <a href="#vivo" class="brand-card" title="vivo"><img src="images/vivo.png" alt="vivo"></a>
+          <a href="#honor" class="brand-card" title="HONOR"><img src="images/HONOR.png" alt="HONOR"></a>
+          <a href="#huawei" class="brand-card" title="Huawei"><img src="images/Huawei_logo.png" alt="Huawei"></a>
+          <a href="#realme" class="brand-card" title="Realme"><img src="images/realme.png" alt="Realme"></a>
+          <a href="#oneplus" class="brand-card" title="OnePlus"><img src="images/oneplus.png" alt="OnePlus"></a>
+          <a href="#iqoo" class="brand-card" title="iQOO"><img src="images/iqoo.png" alt="iQOO"></a>
+          <a href="#sony" class="brand-card" title="Sony"><img src="images/sony.png" alt="Sony"></a>
+          <a href="#motorola" class="brand-card" title="Motorola"><img src="images/motorola.png" alt="Motorola"></a>
+          <a href="#nokia" class="brand-card" title="Nokia"><img src="images/nokia.png" alt="Nokia"></a>
+          <a href="#nubia" class="brand-card" title="Nubia"><img src="images/nubia.png" alt="Nubia"></a>
+          <a href="#meizu" class="brand-card" title="Meizu"><img src="images/meizu.png" alt="Meizu"></a>
+          <a href="#zte" class="brand-card" title="ZTE"><img src="images/zte.png" alt="ZTE"></a>
+          <a href="#anker" class="brand-card" title="Anker"><img src="images/ANKER.png" alt="Anker"></a>
+        </div>
+
+        <div class="brand-marquee-group" aria-hidden="true">
+          <a href="#apple" class="brand-card" title="Apple"><img src="images/apple.png" alt="Apple"></a>
+          <a href="#samsung" class="brand-card" title="Samsung"><img src="images/samsung.png" alt="Samsung"></a>
+          <a href="#xiaomi" class="brand-card" title="Xiaomi"><img src="images/xiaomi.png" alt="Xiaomi"></a>
+          <a href="#oppo" class="brand-card" title="OPPO"><img src="images/oppo.png" alt="OPPO"></a>
+          <a href="#vivo" class="brand-card" title="vivo"><img src="images/vivo.png" alt="vivo"></a>
+          <a href="#honor" class="brand-card" title="HONOR"><img src="images/HONOR.png" alt="HONOR"></a>
+          <a href="#huawei" class="brand-card" title="Huawei"><img src="images/Huawei_logo.png" alt="Huawei"></a>
+          <a href="#realme" class="brand-card" title="Realme"><img src="images/realme.png" alt="Realme"></a>
+          <a href="#oneplus" class="brand-card" title="OnePlus"><img src="images/oneplus.png" alt="OnePlus"></a>
+          <a href="#iqoo" class="brand-card" title="iQOO"><img src="images/iqoo.png" alt="iQOO"></a>
+          <a href="#sony" class="brand-card" title="Sony"><img src="images/sony.png" alt="Sony"></a>
+          <a href="#motorola" class="brand-card" title="Motorola"><img src="images/motorola.png" alt="Motorola"></a>
+          <a href="#nokia" class="brand-card" title="Nokia"><img src="images/nokia.png" alt="Nokia"></a>
+          <a href="#nubia" class="brand-card" title="Nubia"><img src="images/nubia.png" alt="Nubia"></a>
+          <a href="#meizu" class="brand-card" title="Meizu"><img src="images/meizu.png" alt="Meizu"></a>
+          <a href="#zte" class="brand-card" title="ZTE"><img src="images/zte.png" alt="ZTE"></a>
+          <a href="#anker" class="brand-card" title="Anker"><img src="images/ANKER.png" alt="Anker"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="flash-deal">
+    <div class="ruby-deal-section">
+      
+      <div class="deal-header">
+        <div class="deal-title-box">
+          <h2 class="deal-main-title">
+            <i class="fa-solid fa-bolt text-warning animate__animated animate__flash animate__infinite"></i>
+            RUBY DEAL
+          </h2>
+          <span class="deal-badge-limited">Số lượng có hạn</span>
+        </div>
+
+        <div class="deal-countdown-box">
+          <span>Kết thúc sau:</span>
+          <div class="timer-box" id="dealHours">08</div>
+          <span class="timer-colon">:</span>
+          <div class="timer-box" id="dealMinutes">24</div>
+          <span class="timer-colon">:</span>
+          <div class="timer-box" id="dealSeconds">36</div>
+        </div>
+
+        <a href="#all-deals" class="deal-view-all">
+          <span>Xem tất cả deal</span>
+          <i class="fa-solid fa-angle-right"></i>
+        </a>
+      </div>
+
+      <div class="deal-products-body">
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-4 g-3">
+
+          <div class="col">
+            <div class="product-card">
+              <div class="product-badges">
+                <span class="badge-discount">-7%</span>
+                <span class="badge-tag-extra">Trả góp 0%</span>
+              </div>
+              <a href="javascript:void(0)" class="product-card-thumb">
+                <img src="images/iphone-16-pro-max.png" alt="iPhone 16 Pro Max 256GB">
+              </a>
+              <div class="product-card-info">
+                <a href="javascript:void(0)" class="product-title">iPhone 16 Pro Max 256GB Chính Hãng VNA</a>
+                <div class="product-specs-chip">Titan Sa Mạc • 256GB</div>
+                <div class="product-price-row">
+                  <span class="current-price">28.990.000đ</span>
+                  <span class="old-price">31.000.000đ</span>
+                </div>
+                <div class="deal-sold-progress">
+                  <div class="deal-sold-bar">
+                    <div class="deal-sold-fill" style="width: 85%;"></div>
+                  </div>
+                  <div class="deal-sold-text">
+                    <span>Đã bán: 45</span>
+                    <span>Còn lại: 5</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card-actions">
+                <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+                <button class="btn-card-buy">Mua ngay</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="product-card">
+              <div class="product-badges">
+                <span class="badge-discount">-12%</span>
+                <span class="badge-tag-extra">Trợ giá 2Tr</span>
+              </div>
+              <a href="product-detail.html" class="product-card-thumb">
+                <img src="images/anh-samsung-galaxy-s26-ultra.png" alt="Samsung Galaxy S26 Ultra">
+              </a>
+              <div class="product-card-info">
+                <a href="product-detail.html" class="product-title">Samsung Galaxy S24 Ultra 12GB/256GB</a>
+                <div class="product-specs-chip">Tím Titanium • Galaxy AI</div>
+                <div class="product-price-row">
+                  <span class="current-price">29.990.000đ</span>
+                  <span class="old-price">33.990.000đ</span>
+                </div>
+                <div class="deal-sold-progress">
+                  <div class="deal-sold-bar">
+                    <div class="deal-sold-fill" style="width: 72%;"></div>
+                  </div>
+                  <div class="deal-sold-text">
+                    <span>Đã bán: 36</span>
+                    <span>Còn lại: 14</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card-actions">
+                <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+                <button class="btn-card-buy">Mua ngay</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="product-card">
+              <div class="product-badges">
+                <span class="badge-discount">-10%</span>
+                <span class="badge-tag-extra">Hot Deal</span>
+              </div>
+              <a href="javascript:void(0)" class="product-card-thumb">
+                <img src="images/anh-iphone-16-128gb.png" alt="iPhone 16 128GB">
+              </a>
+              <div class="product-card-info">
+                <a href="javascript:void(0)" class="product-title">iPhone 16 128GB Chính Hãng VNA</a>
+                <div class="product-specs-chip">Xanh Lưu Ly • Apple A18</div>
+                <div class="product-price-row">
+                  <span class="current-price">18.490.000đ</span>
+                  <span class="old-price">20.490.000đ</span>
+                </div>
+                <div class="deal-sold-progress">
+                  <div class="deal-sold-bar">
+                    <div class="deal-sold-fill" style="width: 90%;"></div>
+                  </div>
+                  <div class="deal-sold-text">
+                    <span>Đã bán: 48</span>
+                    <span>Sắp hết</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card-actions">
+                <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+                <button class="btn-card-buy">Mua ngay</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="product-card">
+              <div class="product-badges">
+                <span class="badge-discount">-28%</span>
+                <span class="badge-tag-extra">Giá sốc</span>
+              </div>
+              <a href="javascript:void(0)" class="product-card-thumb">
+                <img src="images/anh-tai-nghe-galaxy-buds-core.png" alt="Tai nghe Galaxy Buds Core">
+              </a>
+              <div class="product-card-info">
+                <a href="javascript:void(0)" class="product-title">Tai nghe True Wireless Galaxy Buds Core</a>
+                <div class="product-specs-chip">Trắng Tinh Khôi • Chống ồn</div>
+                <div class="product-price-row">
+                  <span class="current-price">790.000đ</span>
+                  <span class="old-price">1.090.000đ</span>
+                </div>
+                <div class="deal-sold-progress">
+                  <div class="deal-sold-bar">
+                    <div class="deal-sold-fill" style="width: 82%;"></div>
+                  </div>
+                  <div class="deal-sold-text">
+                    <span>Đã bán: 82</span>
+                    <span>Còn lại: 18</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card-actions">
+                <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+                <button class="btn-card-buy">Mua ngay</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mb-4" id="smartphones">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 gap-2">
+      <h2 class="section-title">
+        <i class="fa-solid fa-mobile-screen-button text-danger"></i>
+        <span>Điện thoại nổi bật</span>
+      </h2>
+      
+      <div class="filter-tabs-wrapper">
+        <button class="filter-pill-btn phone-filter-btn active" data-brand="all">Tất cả</button>
+        <button class="filter-pill-btn phone-filter-btn" data-brand="apple">Apple</button>
+        <button class="filter-pill-btn phone-filter-btn" data-brand="samsung">Samsung</button>
+        <button class="filter-pill-btn phone-filter-btn" data-brand="xiaomi">Xiaomi</button>
+        <button class="filter-pill-btn phone-filter-btn" data-brand="oppo">OPPO</button>
+      </div>
+    </div>
+
+    <div class="sub-filter-row">
+      <span class="small text-muted me-1"><i class="fa-solid fa-filter me-1"></i>Chọn theo tiêu chí:</span>
+      <span class="sub-filter-chip">Dưới 5 triệu</span>
+      <span class="sub-filter-chip">5 - 10 triệu</span>
+      <span class="sub-filter-chip">10 - 15 triệu</span>
+      <span class="sub-filter-chip">15 - 20 triệu</span>
+      <span class="sub-filter-chip active">Trên 20 triệu</span>
+      <span class="sub-filter-chip">Chơi game mượt</span>
+      <span class="sub-filter-chip">Pin khủng &gt; 5000mAh</span>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-4 g-3">
+
+      <div class="col phone-product-col" data-brand="apple">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-7%</span>
+            <span class="badge-tag-extra">Trả góp 0%</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/iphone-16-pro-max.png" alt="iPhone 16 Pro Max">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">iPhone 16 Pro Max 256GB VNA</a>
+            <div class="product-specs-chip">Màn hình 6.9" 120Hz • A18 Pro</div>
+            <div class="product-price-row">
+              <span class="current-price">28.990.000đ</span>
+              <span class="old-price">31.000.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col phone-product-col" data-brand="samsung">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-12%</span>
+            <span class="badge-tag-extra">Tặng củ sạc</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-samsung-galaxy-s26-ultra.png" alt="Samsung Galaxy S26 Ultra">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Samsung Galaxy S26 Ultra 5G 256GB</a>
+            <div class="product-specs-chip">Camera 200MP • Bút S-Pen</div>
+            <div class="product-price-row">
+              <span class="current-price">29.990.000đ</span>
+              <span class="old-price">33.990.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col phone-product-col" data-brand="apple">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-10%</span>
+            <span class="badge-tag-extra">Bán chạy</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-iphone-16-128gb.png" alt="iPhone 16 128GB">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">iPhone 16 128GB Chính Hãng VNA</a>
+            <div class="product-specs-chip">Nút Camera Control • A18</div>
+            <div class="product-price-row">
+              <span class="current-price">18.490.000đ</span>
+              <span class="old-price">20.490.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col phone-product-col" data-brand="apple">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-8%</span>
+            <span class="badge-tag-extra">Màu mới</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-iphone-16-256gb.png" alt="iPhone 16 256GB">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">iPhone 16 256GB Màu Hồng Pastel</a>
+            <div class="product-specs-chip">Màn hình OLED • 256GB</div>
+            <div class="product-price-row">
+              <span class="current-price">21.490.000đ</span>
+              <span class="old-price">23.490.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="container dual-promo-section" id="trade-in">
+    <div class="row g-3 align-items-stretch">
+      
+      <div class="col-md-6 d-flex">
+        <div class="promo-banner-large promo-banner-left w-100">
+          <div class="promo-banner-text">
+            <span class="promo-banner-badge">ĐỔI MÁY DỄ DÀNG</span>
+            <h3 class="promo-banner-title">Máy cũ trao tay. Máy mới trong tầm.</h3>
+            <p class="promo-banner-desc">Trợ giá đến 2 triệu khi lên đời điện thoại.</p>
+            <a href="#tradein" class="promo-banner-link">
+              <span>Tìm hiểu ngay</span>
+              <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+          <img src="images/iphone-18-pro-alt-gcw09g1aoqie-large-2x-1.png" alt="Thu cũ đổi mới" class="promo-banner-img">
+        </div>
+      </div>
+
+      <div class="col-md-6 d-flex">
+        <div class="promo-banner-large promo-banner-right w-100">
+          <div class="promo-banner-text">
+            <span class="promo-banner-badge">RUBY MEMBER</span>
+            <h3 class="promo-banner-title">Thêm kết nối. Thêm đặc quyền.</h3>
+            <p class="promo-banner-desc">Tích điểm mua sắm, nhận ưu đãi dành riêng cho bạn.</p>
+            <a href="account.html" class="promo-banner-link">
+              <span>Đăng ký thành viên</span>
+              <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mb-4" id="accessories">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 gap-2">
+      <h2 class="section-title">
+        <i class="fa-solid fa-headphones text-danger"></i>
+        <span>Phụ kiện công nghệ</span>
+      </h2>
+      <div class="d-flex align-items-center gap-3">
+        <div class="filter-tabs-wrapper">
+          <button class="filter-pill-btn acc-filter-btn active" data-type="all">Tất cả</button>
+          <button class="filter-pill-btn acc-filter-btn" data-type="audio">Tai nghe</button>
+          <button class="filter-pill-btn acc-filter-btn" data-type="charger">Củ sạc</button>
+          <button class="filter-pill-btn acc-filter-btn" data-type="powerbank">Pin dự phòng</button>
+          <button class="filter-pill-btn acc-filter-btn" data-type="case">Ốp lưng</button>
+        </div>
+        <a href="#all-accessories" class="section-link d-none d-lg-inline-flex">
+          <span>Xem tất cả phụ kiện</span>
+          <i class="fa-solid fa-angle-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-4 g-3">
+
+      <div class="col acc-product-col" data-type="audio">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-20%</span>
+            <span class="badge-tag-extra">Chống ồn đỉnh</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/tai-nghe-sony.png" alt="Tai nghe Sony WH-1000XM5">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Tai nghe chụp tai Sony WH-1000XM5</a>
+            <div class="product-specs-chip">Chống ồn chủ động • Pin 30h</div>
+            <div class="product-price-row">
+              <span class="current-price">6.490.000đ</span>
+              <span class="old-price">8.490.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col acc-product-col" data-type="audio">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-28%</span>
+            <span class="badge-tag-extra">Giá mềm</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-tai-nghe-galaxy-buds-core.png" alt="Galaxy Buds Core">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Tai nghe Bluetooth Galaxy Buds Core</a>
+            <div class="product-specs-chip">Âm bass mạnh mẽ • Nhỏ gọn</div>
+            <div class="product-price-row">
+              <span class="current-price">790.000đ</span>
+              <span class="old-price">1.090.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col acc-product-col" data-type="charger">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-25%</span>
+            <span class="badge-tag-extra">GaN 65W</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/sac-anker.png" alt="Sạc nhanh Anker GaN 65W">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Củ sạc nhanh Anker GaN 65W 3 Cổng</a>
+            <div class="product-specs-chip">2 Type-C + 1 USB-A • Chuẩn PD</div>
+            <div class="product-price-row">
+              <span class="current-price">449.000đ</span>
+              <span class="old-price">599.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col acc-product-col" data-type="powerbank">
+        <div class="product-card">
+          <div class="product-badges">
+            <span class="badge-discount">-16%</span>
+            <span class="badge-tag-extra">Có sẵn cáp</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-pin-du-phong-anker-zolo.png" alt="Pin sạc dự phòng Anker">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Pin dự phòng Anker Zolo 10.000mAh 30W</a>
+            <div class="product-specs-chip">Màn hình LED • Sạc nhanh PD</div>
+            <div class="product-price-row">
+              <span class="current-price">590.000đ</span>
+              <span class="old-price">699.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="container mb-4" id="recommendations">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="section-title">
+        <i class="fa-solid fa-sparkles text-danger"></i>
+        <span>Gợi ý thêm cho bạn</span>
+      </h2>
+      <a href="#all-recommendations" class="section-link">
+        <span>Xem tất cả gợi ý</span>
+        <i class="fa-solid fa-angle-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-3 align-items-stretch">
+      
+      <div class="col-6 col-md-6 col-lg-3 d-flex">
+        <div class="promo-highlight-card w-100">
+          <div>
+            <span class="promo-highlight-badge">GỢI Ý RUBY</span>
+            <h3 class="promo-highlight-title">Chọn đúng món.<br>Trọn trải nghiệm.</h3>
+            <p class="promo-highlight-desc">Túi phụ kiện kèm theo siêu ưu đãi khi mua cùng điện thoại.</p>
+          </div>
+          <a href="#accessories" class="promo-highlight-btn">
+            <span>Khám phá ngay</span>
+            <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 d-flex">
+        <div class="product-card w-100">
+          <div class="product-badges">
+            <span class="badge-discount">-16%</span>
+            <span class="badge-tag-extra">Tặng cáp</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-pin-du-phong-anker-zolo.png" alt="Pin dự phòng Anker Zolo">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Pin sạc dự phòng Anker Zolo 10.000mAh 30W</a>
+            <div class="product-specs-chip">Tích hợp cáp Type-C tiện lợi</div>
+            <div class="product-price-row">
+              <span class="current-price">590.000đ</span>
+              <span class="old-price">699.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 d-flex">
+        <div class="product-card w-100">
+          <div class="product-badges">
+            <span class="badge-discount">-6%</span>
+            <span class="badge-tag-extra">Bản 512GB</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/iphone16promaxtitanblack.png" alt="iPhone 16 Pro Max 512GB">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">iPhone 16 Pro Max 512GB Titan Đen</a>
+            <div class="product-specs-chip">Dung lượng cực khủng • VNA</div>
+            <div class="product-price-row">
+              <span class="current-price">34.490.000đ</span>
+              <span class="old-price">36.990.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 d-flex">
+        <div class="product-card w-100">
+          <div class="product-badges">
+            <span class="badge-discount">-15%</span>
+            <span class="badge-tag-extra">Chính hãng</span>
+          </div>
+          <a href="javascript:void(0)" class="product-card-thumb">
+            <img src="images/anh-op-lung-spigen-liquid-crystal.png" alt="Ốp lưng Spigen Liquid Crystal">
+          </a>
+          <div class="product-card-info">
+            <a href="javascript:void(0)" class="product-title">Ốp lưng Spigen Liquid Crystal iPhone 16 Pro</a>
+            <div class="product-specs-chip">Trong suốt • Chống sốc Air Cushion</div>
+            <div class="product-price-row">
+              <span class="current-price">390.000đ</span>
+              <span class="old-price">460.000đ</span>
+            </div>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-card-cart" title="Thêm vào giỏ" aria-label="Thêm vào giỏ"><i class="fa-solid fa-cart-plus"></i></button>
+            <button class="btn-card-buy">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container tech-corner-section" id="tech-corner">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fa-regular fa-newspaper text-danger"></i>
+        <span>Góc công nghệ</span>
+      </h2>
+      <a href="#blog" class="section-link">
+        <span>Xem tất cả bài viết</span>
+        <i class="fa-solid fa-angle-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-3">
+      
+      <div class="col-md-4">
+        <article class="blog-card blog-card-1">
+          <div>
+            <div class="blog-category-tag">Tư vấn chọn mua</div>
+            <h3 class="blog-title">Tìm chiếc iPhone của riêng bạn.</h3>
+            <p class="blog-desc">Gợi ý chọn mẫu nào phù hợp nhất với nhu cầu và ngân sách của bạn trong năm 2026?</p>
+          </div>
+          <div class="blog-bottom-row">
+            <span class="blog-meta-time"><i class="fa-regular fa-clock me-1"></i>Hôm nay • 5 phút đọc</span>
+            <img src="images/anh-iphone-16-128gb.png" alt="iPhone blog" class="blog-thumb-img">
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-4">
+        <article class="blog-card blog-card-2">
+          <div>
+            <div class="blog-category-tag">Đánh giá & Trải nghiệm</div>
+            <h3 class="blog-title">Bật nhạc hay, Tắt ồn ào.</h3>
+            <p class="blog-desc">Top tai nghe chống ồn đáng tiền nhất hiện nay dành cho dân văn phòng và sáng tạo nội dung.</p>
+          </div>
+          <div class="blog-bottom-row">
+            <span class="blog-meta-time"><i class="fa-regular fa-clock me-1"></i>1 ngày trước • 4 phút đọc</span>
+            <img src="images/tai-nghe-sony.png" alt="Headphone blog" class="blog-thumb-img">
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-4">
+        <article class="blog-card blog-card-3">
+          <div>
+            <div class="blog-category-tag">Mẹo công nghệ</div>
+            <h3 class="blog-title">Nạp năng lượng, Giữ trọn kết nối.</h3>
+            <p class="blog-desc">Bí quyết chọn củ sạc đa cổng GaN giúp sạc nhanh, mát máy và bảo vệ tối đa tuổi thọ pin.</p>
+          </div>
+          <div class="blog-bottom-row">
+            <span class="blog-meta-time"><i class="fa-regular fa-clock me-1"></i>2 ngày trước • 3 phút đọc</span>
+            <img src="images/sac-anker.png" alt="Charger blog" class="blog-thumb-img">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-bar">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h3 class="newsletter-title"><i class="fa-regular fa-envelope me-2"></i>Không bỏ lỡ deal công nghệ bạn yêu</h3>
+          <p class="newsletter-subtitle">Đăng ký nhận bản tin khuyến mãi hàng tuần và nhận ngay voucher giảm 100.000đ.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex">
+            <input type="email" class="form-control newsletter-form-control" placeholder="Nhập địa chỉ email của bạn..." required>
+            <button type="submit" class="newsletter-btn">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer" id="about">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="images/logo-ruby-mobile.png" alt="Ruby Mobile Logo" class="footer-logo">
+          <p class="footer-slogan">
+            Cùng người bạn bắt trọn mọi khoảnh khắc. Hệ thống bán lẻ thiết bị di động và phụ kiện công nghệ chính hãng hàng đầu.
+          </p>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Trường Đại học Nghệ An (NAU), TP. Vinh, Tỉnh Nghệ An</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>Tổng đài miễn phí: <strong>1900 8989</strong> (8:00 - 21:30)</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email hỗ trợ: cskh@rubymobile.vn</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-heading">Về Ruby Mobile</h4>
+          <ul class="footer-links-list">
+            <li><a href="#intro">Giới thiệu công ty</a></li>
+            <li><a href="#stores">Hệ thống cửa hàng</a></li>
+            <li><a href="#careers">Tuyển dụng mới nhất</a></li>
+            <li><a href="#news">Tin tức công nghệ</a></li>
+            <li><a href="#contact">Liên hệ hợp tác</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-heading">Chính sách bán hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="#policy-warranty">Chính sách bảo hành 1 đổi 1</a></li>
+            <li><a href="#policy-return">Chính sách đổi trả 30 ngày</a></li>
+            <li><a href="#policy-shipping">Chính sách vận chuyển toàn quốc</a></li>
+            <li><a href="#policy-installment">Chính sách trả góp 0% lãi suất</a></li>
+            <li><a href="#policy-privacy">Chính sách bảo mật thông tin</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Hỗ trợ khách hàng</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart-orders.html">Hướng dẫn mua hàng online</a></li>
+            <li><a href="cart-orders.html">Tra cứu đơn hàng trực tuyến</a></li>
+            <li><a href="account.html">Quyền lợi thành viên R-Member</a></li>
+            <li><a href="notifications.html">Trung tâm thông báo ưu đãi</a></li>
+            <li><a href="auth.html">Đăng nhập / Đăng ký tài khoản</a></li>
+          </ul>
+          
+          <div class="mt-3 pt-2">
+            <div class="small text-white-50 mb-2">Kết nối với chúng tôi:</div>
+            <div class="d-flex gap-2">
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-1">
+          © 2026 Ruby Mobile. Đồ án học phần: Thiết kế Web - Lớp CNTT K12 - Trường Đại học Nghệ An.
+        </p>
+        <p class="mb-0 text-white-50 small">
+          Thành viên thực hiện: Nhóm 10 | GV hướng dẫn: ThS. Nguyễn Thị Ngọc Thành
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/index.js"></script>
+
+</body>
+</html>

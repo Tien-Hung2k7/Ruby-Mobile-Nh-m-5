@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 48" fill="none">
+  <!-- Ruby Crystal Icon -->
+  <g transform="translate(2, 4)">
+    <polygon points="18,2 34,2 42,14 26,38 10,14" fill="url(#rubyGrad)" stroke="#800E13" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="18,2 26,14 10,14" fill="#C43B45" opacity="0.9"/>
+    <polygon points="26,14 34,2 42,14" fill="#800E13" opacity="0.75"/>
+    <polygon points="18,2 26,14 34,2" fill="#E85D68" opacity="0.95"/>
+    <polygon points="10,14 26,14 26,38" fill="#AD2831"/>
+    <polygon points="26,14 42,14 26,38" fill="#640D14"/>
+    <polygon points="21,5 26,12 15,12" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+  <!-- Text 'Ruby' -->
+  <text x="48" y="27" font-family="'Be Vietnam Pro', 'Montserrat', sans-serif" font-size="24" font-weight="800" font-style="italic" fill="#AD2831" letter-spacing="-0.5">Ruby</text>
+  <!-- Text 'Mobile' -->
+  <text x="49" y="42" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="700" fill="#640D14" letter-spacing="1.5">MOBILE</text>
+  <defs>
+    <linearGradient id="rubyGrad" x1="10" y1="2" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E85D68"/>
+      <stop offset="45%" stop-color="#AD2831"/>
+      <stop offset="100%" stop-color="#640D14"/>
+    </linearGradient>
+  </defs>
+</svg>
