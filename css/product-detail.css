@@ -193,10 +193,10 @@
 .acc-card input[type="checkbox"] { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; accent-color: var(--primary-red); cursor: pointer; z-index: 2; }
 .acc-badge { position: absolute; top: 10px; left: 10px; background: #f5f5f5; color: #555; font-size: 10px; padding: 2px 6px; border-radius: 4px; z-index: 2; }
 .acc-card img { width: 100%; height: 120px; object-fit: contain; margin: 20px 0 10px; background: #f9f9f9; border-radius: 5px;}
-.acc-name { font-size: 13px; font-weight: 500; margin-bottom: 10px; flex: 1; }
-.acc-price { color: var(--primary-red); font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+.acc-name { font-size: 13px; font-weight: 500; margin-bottom: 10px; flex: 1; display: block; }
+.acc-price { color: var(--primary-red); font-weight: 700; font-size: 14px; margin-bottom: 5px; display: block; }
 .acc-old { text-decoration: line-through; color: #999; font-size: 12px; font-weight: normal; margin-left: 5px; }
-.acc-sub { font-size: 11px; color: #888; }
+.acc-sub { font-size: 11px; color: #888; display: block; }
 
 .acc-summary { display: flex; justify-content: space-between; align-items: center; background: #fafafa; padding: 16px 20px; border-radius: 8px; border: 1px solid var(--border-color); }
 .acc-summary-left { font-size: 13px; font-weight: 600; }

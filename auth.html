@@ -165,15 +165,15 @@
               <div class="col-lg-7">
                 <div class="auth-form-panel">
                   <div class="auth-tabs-wrapper" id="authTabsWrapper" role="tablist" aria-label="Chuyển đổi đăng nhập và đăng ký">
-                    <button type="button" class="auth-tab-btn active" data-tab="login" role="tab" aria-selected="true">
+                    <button type="button" class="auth-tab-btn active" data-tab="login" role="tab" aria-selected="true" aria-controls="loginView" id="tab-login">
                       Đăng nhập
                     </button>
-                    <button type="button" class="auth-tab-btn" data-tab="register" role="tab" aria-selected="false">
+                    <button type="button" class="auth-tab-btn" data-tab="register" role="tab" aria-selected="false" aria-controls="registerView" id="tab-register">
                       Đăng ký
                     </button>
                   </div>
 
-                  <section id="loginView" aria-labelledby="loginHeading">
+                  <section id="loginView" role="tabpanel" aria-labelledby="tab-login">
                     <h1 class="auth-form-title" id="loginHeading">Chào mừng bạn trở lại!</h1>
                     <p class="auth-form-subtitle">Đăng nhập để mua sắm và nhận ưu đãi thành viên.</p>
 
@@ -227,7 +227,7 @@
                     </div>
                   </section>
 
-                  <section id="registerView" class="d-none" aria-labelledby="registerHeading">
+                  <section id="registerView" class="d-none" role="tabpanel" aria-labelledby="tab-register">
                     <h1 class="auth-form-title" id="registerHeading">Trở thành Ruby Member</h1>
                     <p class="auth-form-subtitle">Tạo tài khoản để bắt đầu hành trình công nghệ của bạn.</p>
 
@@ -323,7 +323,7 @@
                     </div>
 
                     <form id="otpForm" novalidate>
-                      <div class="otp-inputs-group" aria-label="Nhập 6 chữ số mã OTP">
+                      <div class="otp-inputs-group" role="group" aria-label="Nhập 6 chữ số mã OTP">
                         <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 1">
                         <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 2">
                         <input type="text" class="otp-digit-input" maxlength="1" inputmode="numeric" placeholder="-" aria-label="Chữ số OTP thứ 3">
@@ -395,14 +395,14 @@
     </div>
   </main>
 
-  <div class="modal fade" id="authSuccessModal" tabindex="-1" aria-labelledby="authSuccessTitle" aria-hidden="true">
+  <div class="modal fade" id="authSuccessModal" tabindex="-1" role="dialog" aria-labelledby="authSuccessTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 rounded-4 shadow">
         <div class="modal-body text-center p-4 p-md-5">
           <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px; background-color: var(--ruby-light-pink); color: var(--dark-wine); font-size: 1.75rem;">
             <i class="fa-regular fa-circle-check"></i>
           </div>
-          <h4 class="fw-bold mb-2" id="authSuccessTitle">Xác thực thành công!</h4>
+          <h2 class="h4 fw-bold mb-2" id="authSuccessTitle">Xác thực thành công!</h2>
           <p class="text-muted mb-4" id="authSuccessMessage">Chào mừng bạn đến với Ruby Mobile.</p>
           <div class="d-flex gap-2 justify-content-center">
             <a href="account.html" class="btn btn-ruby-primary px-4">Đến trang tài khoản</a>

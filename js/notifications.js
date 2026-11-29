@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filterTabBtns.forEach((btn) => {
       const isSelected = btn.dataset.filter === filterValue;
       btn.classList.toggle('active', isSelected);
-      btn.setAttribute('aria-selected', String(isSelected));
+      btn.setAttribute('aria-pressed', String(isSelected));
     });
 
     quickFilterCards.forEach((card) => {
